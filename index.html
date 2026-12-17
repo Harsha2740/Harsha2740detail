@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harsha K V — Mechanical Design &amp; EV Hardware Portfolio</title>
+  <title>Harsha K V — EV Hardware Portfolio Preview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -11,7 +11,6 @@
     :root {
       --bg-base: #000000;
       --bg-surface: #070707;
-      --bg-elevated: #101010;
       --border-subtle: rgba(255, 255, 255, 0.18);
       --text-primary: #ffffff;
       --text-secondary: #b5b5b5;
@@ -36,14 +35,13 @@
     .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
     a { color: inherit; text-decoration: none; }
 
-    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    /* Top Nav */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -51,7 +49,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 62px;
+      height: 60px;
       gap: 16px;
     }
     .brand {
@@ -70,7 +68,7 @@
       gap: 18px;
       font-family: "JetBrains Mono", monospace;
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-secondary);
     }
@@ -82,18 +80,12 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
     .nav-cta:hover { background: #fff; color: #000 !important; }
-    @media (max-width: 820px) { .nav-links a:not(.nav-cta) { display: none; } }
+    @media (max-width: 720px) { .nav-links a:not(.nav-cta) { display: none; } }
 
-    /* Full Slide Sections */
-    .portfolio-slide {
-      min-height: 92vh;
-      padding: 64px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .portfolio-slide > .container { width: 100%; }
-
     .eyebrow {
       font-family: "JetBrains Mono", monospace;
       font-size: 11px;
@@ -110,27 +102,10 @@
       gap: 16px;
       margin-bottom: 22px;
     }
-    .section-title { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.1; }
-    .section-desc { color: var(--text-secondary); max-width: 60ch; font-size: 0.94rem; }
+    .section-title { font-size: clamp(1.5rem, 2.8vw, 2.15rem); line-height: 1.1; }
+    .section-desc { color: var(--text-secondary); max-width: 58ch; font-size: 0.92rem; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid #fff;
-      background: #000;
-      color: #fff;
-      padding: 8px 14px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .btn:hover, .btn.active { background: #fff; color: #000; }
-
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .pill {
       border: 1px solid var(--border-subtle);
       background: #000;
@@ -145,27 +120,26 @@
     }
     .pill:hover, .pill.active { background: #fff; color: #000; border-color: #fff; }
 
-    /* Slide 1: Intro */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.4fr 0.72fr;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
-    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
-    .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.05; margin-bottom: 14px; }
-    .hero-sub { color: #d4d4d4; font-size: 1rem; max-width: 62ch; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; margin-bottom: 14px; }
+    .hero-sub { color: #d4d4d4; font-size: 0.98rem; max-width: 60ch; }
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
     @media (max-width: 520px) { .hero-metrics { grid-template-columns: 1fr; } }
     .metric-box {
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
     .metric-val { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-weight: 700; }
     .metric-lbl { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
@@ -173,14 +147,14 @@
     .profile-box {
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      padding: 14px;
-      max-width: 300px;
+      padding: 12px;
+      max-width: 290px;
       justify-self: end;
       width: 100%;
     }
-    @media (max-width: 880px) { .profile-box { justify-self: start; max-width: 250px; } }
+    @media (max-width: 860px) { .profile-box { justify-self: start; max-width: 240px; } }
     .profile-frame {
-      aspect-ratio: 4 / 4.3;
+      aspect-ratio: 4 / 4.2;
       background: #0c0c0c;
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
@@ -197,7 +171,7 @@
     }
     .profile-frame.has-photo img { display: block; }
     .profile-frame.has-photo .profile-placeholder { display: none; }
-    .profile-placeholder { text-align: center; padding: 18px; }
+    .profile-placeholder { text-align: center; padding: 16px; }
     .profile-meta {
       margin-top: 10px;
       font-family: "JetBrains Mono", monospace;
@@ -209,13 +183,12 @@
       gap: 8px;
     }
 
-    /* Slide 2: Interactive Bike Schematic */
     .bike-stage {
       border: 1px solid var(--border-subtle);
       background: radial-gradient(circle at 50% 50%, #0e0e0e 0%, #020202 82%);
-      padding: 20px;
+      padding: 18px;
     }
-    .bike-svg { width: 100%; max-height: 430px; display: block; margin: 0 auto; }
+    .bike-svg { width: 100%; max-height: 410px; display: block; margin: 0 auto; }
     .ev-part { cursor: pointer; transition: filter 0.2s ease; }
     .ev-part:hover { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85)); }
     .ev-part text {
@@ -232,47 +205,30 @@
       stroke-dasharray: 2 3;
     }
 
-    /* Slide Panels (CAD Detail, Manufacturing/BOM, Virtual Validation/FEA) */
-    .slide-panel {
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .showcase-panel {
+      border: 1px solid #fff;
       background: var(--bg-surface);
-      padding: 24px;
+      padding: 22px;
+      margin-top: 18px;
     }
-    .panel-header {
+    .showcase-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .compact-specs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    @media (max-width: 780px) { .compact-specs { grid-template-columns: 1fr; } }
-    .spec-box {
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      padding: 12px 14px;
-    }
-    .spec-box-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-    .spec-box-val { font-size: 0.88rem; color: #f5f5f5; }
+    .showcase-summary { color: #d4d4d4; max-width: 66ch; font-size: 0.92rem; margin-top: 6px; }
+    .showcase-specs { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text-secondary); margin-top: 8px; }
 
-    /* Dynamic Auto-Collage Grid */
-    .auto-collage { display: grid; gap: 12px; }
-    .auto-collage[data-count="1"] { grid-template-columns: minmax(0, 740px); justify-content: center; }
+    .auto-collage {
+      display: grid;
+      gap: 12px;
+    }
+    .auto-collage[data-count="1"] { grid-template-columns: minmax(0, 720px); justify-content: center; }
     .auto-collage[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .auto-collage[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .auto-collage[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -283,7 +239,7 @@
     .auto-collage[data-count="5"] .collage-tile:nth-child(4),
     .auto-collage[data-count="5"] .collage-tile:nth-child(5) { grid-column: span 2; }
     .auto-collage:not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]) {
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
     @media (max-width: 760px) {
       .auto-collage[data-count="2"],
@@ -307,7 +263,7 @@
     .tile-placeholder {
       width: 100%;
       height: 100%;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -334,18 +290,17 @@
       word-break: break-all;
     }
 
-    /* Contact Section */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 20px;
+      gap: 14px;
+      margin-top: 18px;
     }
     @media (max-width: 780px) { .contact-grid { grid-template-columns: 1fr; } }
     .contact-tile {
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      padding: 20px;
+      padding: 18px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .contact-tile:hover { border-color: #fff; background: #121212; }
@@ -357,10 +312,10 @@
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
-    .contact-val { font-size: 0.96rem; font-weight: 600; word-break: break-word; }
+    .contact-val { font-size: 0.94rem; font-weight: 600; word-break: break-word; }
 
     footer {
-      padding: 24px 0 36px;
+      padding: 22px 0 32px;
       text-align: center;
       font-family: "JetBrains Mono", monospace;
       font-size: 11px;
@@ -369,31 +324,26 @@
   </style>
 </head>
 <body>
-
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#slide-1" class="brand"><span class="brand-dot"></span><span>HARSHA K V</span></a>
+      <a href="#top" class="brand"><span class="brand-dot"></span><span>HARSHA K V</span></a>
       <nav class="nav-links">
-        <a href="#slide-1">01 Intro</a>
-        <a href="#slide-2">02 EV Bike</a>
-        <a href="#slide-3">03 CAD Detail</a>
-        <a href="#slide-4">04 Mfg &amp; BOM</a>
-        <a href="#slide-5">05 FEA Validation</a>
+        <a href="#architecture">EV Bike</a>
+        <a href="#showcase">Part Collage</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- SLIDE 01: INTRODUCTION -->
-    <section class="portfolio-slide" id="slide-1">
+  <main id="top">
+    <section class="hero">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow">Slide 01 · Introduction · Bengaluru, India</div>
-            <h1>Harsha K V</h1>
+            <div class="eyebrow">Mechanical Design Engineer · EV Two-Wheelers &amp; Fabrication</div>
+            <h1>Engineering Concept-to-Road EV Hardware.</h1>
             <p class="hero-sub">
-              Mechanical Design Engineer focused on electric two-wheeler chassis architectures, CNC-milled swingarms and triple clamps, powertrain drivetrain components, welding and tube-bending fixtures, and shop-floor prototyping from CAD to road validation.
+              I am Harsha K V, a mechanical design engineer based in Bengaluru focused on electric two-wheeler chassis architectures, CNC-milled swingarms and triple clamps, powertrain drivetrain components, welding and tube-bending fixtures, and shop-floor prototyping.
             </p>
             <div class="pills">
               <span class="pill">SolidWorks</span>
@@ -401,21 +351,20 @@
               <span class="pill">ANSYS</span>
               <span class="pill">ASME Y14.5 GD&amp;T</span>
               <span class="pill">DFMA / DFMEA</span>
-              <span class="pill">CNC &amp; Fixtures</span>
               <span class="pill">FDM 3D Printing</span>
             </div>
             <div class="hero-metrics">
               <div class="metric-box">
-                <div class="metric-val">CAD + Auto-Collage</div>
-                <div class="metric-lbl">1–8+ Images Per Assembly</div>
+                <div class="metric-val">Auto-Collage</div>
+                <div class="metric-lbl">1–8+ Images Per Part</div>
               </div>
               <div class="metric-box">
-                <div class="metric-val">Jigs &amp; BOM</div>
-                <div class="metric-lbl">Fixtures, EBOM/MBOM &amp; Reports</div>
+                <div class="metric-val">Full Freedom</div>
+                <div class="metric-lbl">Add Any File Format</div>
               </div>
               <div class="metric-box">
-                <div class="metric-val">FEA Validation</div>
-                <div class="metric-lbl">Every CAD Part Simulated</div>
+                <div class="metric-val">Bengaluru</div>
+                <div class="metric-lbl">Design, Jigs &amp; Shop Floor</div>
               </div>
             </div>
           </div>
@@ -424,7 +373,7 @@
             <div class="profile-frame" id="profileFrame">
               <img id="profileImg" src="./images/profile.jpg" alt="Harsha K V portrait" />
               <div class="profile-placeholder">
-                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700;">HKV</div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700;">HKV</div>
                 <div class="mono" style="font-size: 10px; color: var(--text-secondary);">./images/profile.jpg</div>
               </div>
             </div>
@@ -438,16 +387,15 @@
       </div>
     </section>
 
-    <!-- SLIDE 02: INTERACTIVE EV BIKE SCHEMATIC -->
-    <section class="portfolio-slide" id="slide-2">
+    <section id="architecture">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Slide 02 · Interactive Vehicle Schematic</div>
-            <h2 class="section-title">Select Any Part to Open Its CAD Slide</h2>
+            <div class="eyebrow">02 · Interactive Vehicle Architecture</div>
+            <h2 class="section-title">Click Any EV Assembly</h2>
           </div>
           <p class="section-desc">
-            Click Chassis, Suspension, Swingarm, Triple Clamp, Drivetrain, or Plastics on the bike to open Slide 3 directly for that part.
+            Click a part on the bike—or choose a category button—to view all configured images for that assembly in an automatic collage.
           </p>
         </div>
 
@@ -469,7 +417,6 @@
             <line x1="60" y1="392" x2="920" y2="392" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
             <line x1="120" y1="398" x2="860" y2="398" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="6 8" />
 
-            <!-- Wheels -->
             <g opacity="0.9">
               <circle cx="230" cy="306" r="84" fill="none" stroke="url(#tireGrad)" stroke-width="24" />
               <circle cx="230" cy="306" r="84" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
@@ -484,8 +431,7 @@
               <circle cx="742" cy="306" r="15" fill="#111" stroke="#fff" stroke-width="2" />
             </g>
 
-            <!-- 01 CHASSIS & EV STRUCTURAL -->
-            <g class="ev-part" onclick="openPartSlide('chassis')">
+            <g class="ev-part" onclick="selectAssembly('chassis')">
               <path d="M 318 134 L 492 142 L 548 242 L 456 286 L 348 248 Z" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
               <line x1="318" y1="134" x2="456" y2="286" stroke="#d4d4d4" stroke-width="3" />
               <line x1="492" y1="142" x2="348" y2="248" stroke="#d4d4d4" stroke-width="3" />
@@ -501,8 +447,7 @@
               <text x="418" y="42" text-anchor="middle">01 Chassis &amp; EV Frame</text>
             </g>
 
-            <!-- 02 SUSPENSION -->
-            <g class="ev-part" onclick="openPartSlide('suspension')">
+            <g class="ev-part" onclick="selectAssembly('suspension')">
               <line x1="306" y1="128" x2="230" y2="306" stroke="url(#metalGrad)" stroke-width="14" stroke-linecap="round" />
               <line x1="268" y1="218" x2="230" y2="306" stroke="#111" stroke-width="7" stroke-linecap="round" />
               <line x1="268" y1="218" x2="230" y2="306" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
@@ -513,8 +458,7 @@
               <text x="588" y="54" text-anchor="middle">02 Suspension</text>
             </g>
 
-            <!-- 03 SWINGARM -->
-            <g class="ev-part" onclick="openPartSlide('swingarm')">
+            <g class="ev-part" onclick="selectAssembly('swingarm')">
               <polygon points="546,268 742,294 742,318 546,294" fill="#181818" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" />
               <polygon points="586,280 688,294 688,306 586,293" fill="#000" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" />
               <circle cx="548" cy="281" r="9" fill="#000" stroke="#fff" stroke-width="2.5" />
@@ -523,8 +467,7 @@
               <text x="690" y="380" text-anchor="middle">03 Swingarm</text>
             </g>
 
-            <!-- 04 TRIPLE CLAMP -->
-            <g class="ev-part" onclick="openPartSlide('triple-clamp')">
+            <g class="ev-part" onclick="selectAssembly('triple-clamp')">
               <rect x="290" y="106" width="52" height="12" rx="2" transform="rotate(24 316 112)" fill="#fff" />
               <rect x="271" y="152" width="52" height="13" rx="2" transform="rotate(24 297 158)" fill="#fff" />
               <line x1="322" y1="112" x2="304" y2="160" stroke="#fff" stroke-width="6" />
@@ -533,19 +476,17 @@
               <text x="220" y="42" text-anchor="middle">04 Triple Clamp</text>
             </g>
 
-            <!-- 05 DRIVETRAIN (MOTOR, SPROCKET, SPLINES) -->
-            <g class="ev-part" onclick="openPartSlide('drivetrain')">
+            <g class="ev-part" onclick="selectAssembly('drivetrain')">
               <circle cx="514" cy="284" r="28" fill="#141414" stroke="#fff" stroke-width="2.5" />
               <circle cx="514" cy="284" r="12" fill="#000" stroke="#fff" stroke-width="2" />
               <line x1="514" y1="268" x2="742" y2="278" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" />
               <line x1="514" y1="300" x2="742" y2="332" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" />
               <line class="ev-label-line" x1="514" y1="312" x2="492" y2="364" />
               <circle cx="514" cy="312" r="4" fill="#fff" />
-              <text x="492" y="380" text-anchor="middle">05 Motor &amp; Sprocket</text>
+              <text x="492" y="380" text-anchor="middle">05 Drivetrain</text>
             </g>
 
-            <!-- 06 PLASTICS & SURFACING -->
-            <g class="ev-part" onclick="openPartSlide('plastics')">
+            <g class="ev-part" onclick="selectAssembly('plastics')">
               <path d="M 326 116 Q 416 74 510 120 L 496 144 L 348 136 Z" fill="#1a1a1a" stroke="#fff" stroke-width="2.2" />
               <path d="M 550 132 L 728 108 L 748 136 L 568 158 Z" fill="#1a1a1a" stroke="#fff" stroke-width="2.2" />
               <line class="ev-label-line" x1="696" y1="114" x2="778" y2="54" />
@@ -555,173 +496,36 @@
           </svg>
         </div>
 
-        <div class="pills" id="partPills">
-          <button class="pill active" data-part="chassis">01 Chassis &amp; EV Frame</button>
-          <button class="pill" data-part="suspension">02 Suspension</button>
-          <button class="pill" data-part="swingarm">03 Swingarm</button>
-          <button class="pill" data-part="triple-clamp">04 Triple Clamp</button>
-          <button class="pill" data-part="drivetrain">05 Motor &amp; Sprocket</button>
-          <button class="pill" data-part="plastics">06 Plastics</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 03: SELECTED PART CAD DETAIL & AUTO-COLLAGE -->
-    <section class="portfolio-slide" id="slide-3">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Slide 03 · Part CAD &amp; Design Details</div>
-            <h2 class="section-title" id="partSlideHeading">Part CAD Showcase</h2>
-          </div>
-          <a class="btn" href="#slide-2">↑ Back to Bike Schematic</a>
+        <div class="pills" id="categoryPills">
+          <button class="pill active" data-cat="chassis">01 Chassis &amp; EV Frame</button>
+          <button class="pill" data-cat="suspension">02 Suspension</button>
+          <button class="pill" data-cat="swingarm">03 Swingarm</button>
+          <button class="pill" data-cat="triple-clamp">04 Triple Clamp</button>
+          <button class="pill" data-cat="drivetrain">05 Drivetrain</button>
+          <button class="pill" data-cat="plastics">06 Plastics</button>
+          <button class="pill" data-cat="jigs">07 Jigs &amp; Fixtures</button>
+          <button class="pill" data-cat="fea-cad">08 FEA, CAD &amp; 3D Print</button>
         </div>
 
-        <div class="pills" id="slide3PartTabs" style="margin-top: 0; margin-bottom: 18px;">
-          <button class="pill active" data-part="chassis">Chassis &amp; EV Frame</button>
-          <button class="pill" data-part="suspension">Suspension</button>
-          <button class="pill" data-part="swingarm">Swingarm</button>
-          <button class="pill" data-part="triple-clamp">Triple Clamp</button>
-          <button class="pill" data-part="drivetrain">Motor &amp; Sprocket</button>
-          <button class="pill" data-part="plastics">Plastics</button>
-        </div>
-
-        <div class="slide-panel">
-          <div class="panel-header">
+        <div class="showcase-panel" id="showcase">
+          <div class="showcase-top">
             <div>
-              <div class="eyebrow" id="partBadge">SELECTED ASSEMBLY · CAD DATA</div>
-              <h3 id="partTitle" style="font-size: 1.45rem;"></h3>
-              <p class="section-desc" id="partSummary" style="margin-top: 6px;"></p>
+              <div class="eyebrow">SELECTED ASSEMBLY · AUTO-COLLAGE</div>
+              <h3 id="activeTitle" style="font-size: 1.4rem;"></h3>
+              <p class="showcase-summary" id="activeSummary"></p>
+              <div class="showcase-specs" id="activeSpecs"></div>
             </div>
-            <div class="mono" id="partCount" style="font-size: 12px; color: var(--text-secondary);"></div>
+            <div class="mono" id="activeCount" style="font-size: 12px; color: var(--text-secondary);"></div>
           </div>
 
-          <div class="compact-specs">
-            <div class="spec-box">
-              <div class="spec-box-label">Architecture &amp; Function</div>
-              <div class="spec-box-val" id="partSpecArch"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">CAD, GD&amp;T &amp; Manufacturing</div>
-              <div class="spec-box-val" id="partSpecMfg"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">FEA Validation Link</div>
-              <div class="spec-box-val" id="partSpecFea"></div>
-            </div>
-          </div>
-
-          <div class="auto-collage" id="partCollage" data-count="0"></div>
+          <div class="auto-collage" id="autoCollage" data-count="0"></div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 04: MANUFACTURING — JIGS, FIXTURES, BOM/MBOM & REPORTS -->
-    <section class="portfolio-slide" id="slide-4">
+    <section id="contact">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Slide 04 · Manufacturing &amp; Release</div>
-            <h2 class="section-title">Jigs, Fixtures, BOM/MBOM &amp; Reports</h2>
-          </div>
-          <p class="section-desc">
-            Shop-floor welding and tube-bending fixtures, verification jigs, EBOM/MBOM &amp; ECR/ECN documentation, and design/DFMA/DFMEA reports.
-          </p>
-        </div>
-
-        <div class="pills" id="mfgPills" style="margin-top: 0; margin-bottom: 18px;">
-          <button class="pill active" data-mfg="jigs">Welding &amp; Bending Jigs</button>
-          <button class="pill" data-mfg="fixtures">Verification Fixtures</button>
-          <button class="pill" data-mfg="bom">BOM / MBOM &amp; ECN</button>
-          <button class="pill" data-mfg="reports">Engineering Reports</button>
-        </div>
-
-        <div class="slide-panel">
-          <div class="panel-header">
-            <div>
-              <div class="eyebrow">MANUFACTURING &amp; DOCUMENTATION</div>
-              <h3 id="mfgTitle" style="font-size: 1.4rem;"></h3>
-              <p class="section-desc" id="mfgSummary" style="margin-top: 6px;"></p>
-            </div>
-            <div class="mono" id="mfgCount" style="font-size: 12px; color: var(--text-secondary);"></div>
-          </div>
-
-          <div class="compact-specs">
-            <div class="spec-box">
-              <div class="spec-box-label">Shop-Floor Scope</div>
-              <div class="spec-box-val" id="mfgSpecScope"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">Standards &amp; Control</div>
-              <div class="spec-box-val" id="mfgSpecStd"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">Outcome</div>
-              <div class="spec-box-val" id="mfgSpecOut"></div>
-            </div>
-          </div>
-
-          <div class="auto-collage" id="mfgCollage" data-count="0"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 05: VIRTUAL VALIDATION & FEA FOR EVERY CAD COMPONENT -->
-    <section class="portfolio-slide" id="slide-5">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Slide 05 · Virtual Validation &amp; Simulation</div>
-            <h2 class="section-title">FEA Validation Across Every CAD Part</h2>
-          </div>
-          <p class="section-desc">
-            Static structural, modal, harmonic, and transient FEA verification mapped directly to each CAD component in the portfolio.
-          </p>
-        </div>
-
-        <div class="pills" id="feaPills" style="margin-top: 0; margin-bottom: 18px;">
-          <button class="pill active" data-fea="chassis">Chassis FEA</button>
-          <button class="pill" data-fea="suspension">Suspension FEA</button>
-          <button class="pill" data-fea="swingarm">Swingarm FEA</button>
-          <button class="pill" data-fea="triple-clamp">Triple Clamp FEA</button>
-          <button class="pill" data-fea="drivetrain">Drivetrain FEA</button>
-          <button class="pill" data-fea="plastics">Plastics FEA</button>
-        </div>
-
-        <div class="slide-panel">
-          <div class="panel-header">
-            <div>
-              <div class="eyebrow">VIRTUAL VALIDATION · FEA SIGN-OFF</div>
-              <h3 id="feaTitle" style="font-size: 1.4rem;"></h3>
-              <p class="section-desc" id="feaSummary" style="margin-top: 6px;"></p>
-            </div>
-            <div class="mono" id="feaCount" style="font-size: 12px; color: var(--text-secondary);"></div>
-          </div>
-
-          <div class="compact-specs">
-            <div class="spec-box">
-              <div class="spec-box-label">Load Cases &amp; Boundary Conditions</div>
-              <div class="spec-box-val" id="feaSpecLoads"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">Solver &amp; Meshing Stack</div>
-              <div class="spec-box-val" id="feaSpecTools"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">Validation Criteria</div>
-              <div class="spec-box-val" id="feaSpecCriteria"></div>
-            </div>
-          </div>
-
-          <div class="auto-collage" id="feaCollage" data-count="0"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" style="padding: 56px 0;">
-      <div class="container">
-        <div class="eyebrow">Direct Contact</div>
+        <div class="eyebrow">03 · Direct Contact</div>
         <h2 class="section-title">Connect With Harsha K V</h2>
         <div class="contact-grid">
           <a class="contact-tile" href="mailto:harshakv001@gmail.com">
@@ -746,7 +550,6 @@
   </footer>
 
   <script>
-    // Profile photo handling
     const profileFrame = document.getElementById("profileFrame");
     const profileImg = document.getElementById("profileImg");
     const markProfile = () => {
@@ -765,17 +568,114 @@
       profileImg.src = URL.createObjectURL(file);
     });
 
-    // Helper to render auto-balancing collage for any number of images
-    function buildCollage(container, images, fallbackTitle) {
-      container.setAttribute("data-count", String(images.length));
-      container.innerHTML = "";
-      images.forEach((imgObj, idx) => {
+    const ASSEMBLIES = {
+      chassis: {
+        title: "Chassis & EV Structural Frame",
+        summary: "All chassis iterations and EV structural frame concepts—add 2, 3, 4, 5, or more image paths below and the collage adjusts automatically.",
+        specs: "Focus: Load paths, EV battery integration, weldment datum control, structural FEA",
+        images: [
+          { src: "./images/chassis-1.jpg", label: "Chassis Image 1" },
+          { src: "./images/chassis-2.jpg", label: "Chassis Image 2" },
+          { src: "./images/chassis-3.jpg", label: "Chassis Image 3" }
+        ]
+      },
+      suspension: {
+        title: "Suspension & Linkage Geometry",
+        summary: "Front fork, rear monoshock, and linkage travel/packaging studies.",
+        specs: "Focus: Wheel travel clearance, kinematics, damper packaging",
+        images: [
+          { src: "./images/suspension-1.jpg", label: "Suspension View 1" },
+          { src: "./images/suspension-2.jpg", label: "Suspension View 2" }
+        ]
+      },
+      swingarm: {
+        title: "Monoshock Swingarm Variants",
+        summary: "CNC-milled and tubular swingarm designs across iterations—drop as many images here as you like.",
+        specs: "Focus: Torsional/lateral stiffness, pivot alignment, unsprung mass",
+        images: [
+          { src: "./images/swingarm-1.jpg", label: "Swingarm View 1" },
+          { src: "./images/swingarm-2.jpg", label: "Swingarm View 2" },
+          { src: "./images/swingarm-3.jpg", label: "Swingarm View 3" }
+        ]
+      },
+      "triple-clamp": {
+        title: "Triple Clamp Varieties",
+        summary: "Upper and lower clamp configurations, clamping relief geometry, and steering offsets.",
+        specs: "Focus: Bore alignment, pinch-bolt clamping, CNC billet machining",
+        images: [
+          { src: "./images/clamp-1.jpg", label: "Clamp View 1" },
+          { src: "./images/clamp-2.jpg", label: "Clamp View 2" },
+          { src: "./images/clamp-3.jpg", label: "Clamp View 3" },
+          { src: "./images/clamp-4.jpg", label: "Clamp View 4" }
+        ]
+      },
+      drivetrain: {
+        title: "Motor Mounts, Sprockets & Splines",
+        summary: "Drivetrain mounting, sprocket/belt alignment, and spline torque interfaces.",
+        specs: "Focus: Alignment tolerances, torque transfer, packaging",
+        images: [
+          { src: "./images/drivetrain-1.jpg", label: "Drivetrain View 1" },
+          { src: "./images/drivetrain-2.jpg", label: "Drivetrain View 2" }
+        ]
+      },
+      plastics: {
+        title: "Plastics & Body Surfacing",
+        summary: "Exterior trim, covers, and mounting boss layouts.",
+        specs: "Focus: Surfacing, draft/wall consistency, mount stack-up",
+        images: [
+          { src: "./images/plastics-1.jpg", label: "Plastics View 1" },
+          { src: "./images/plastics-2.jpg", label: "Plastics View 2" }
+        ]
+      },
+      jigs: {
+        title: "Welding, Bending & Verification Jigs",
+        summary: "Multi-angle shots of welding fixtures, bending jigs, and dimensional verification setups.",
+        specs: "Focus: 3-2-1 datums, repeatable clamping, distortion & check jigs",
+        images: [
+          { src: "./images/jig-1.jpg", label: "Jig Shot 1" },
+          { src: "./images/jig-2.jpg", label: "Jig Shot 2" },
+          { src: "./images/jig-3.jpg", label: "Jig Shot 3" },
+          { src: "./images/jig-4.jpg", label: "Jig Shot 4" },
+          { src: "./images/jig-5.jpg", label: "Jig Shot 5" }
+        ]
+      },
+      "fea-cad": {
+        title: "FEA, CAD Drawings & 3D Printing",
+        summary: "Simulation plots, GD&T drawings, BOM/ECN workflows, and FDM prototype parts.",
+        specs: "Focus: ANSA / HyperMesh / ANSYS · ASME Y14.5 · FDM prototyping",
+        images: [
+          { src: "./images/fea-cad-1.jpg", label: "CAD / FEA View 1" },
+          { src: "./images/fea-cad-2.jpg", label: "CAD / FEA View 2" },
+          { src: "./images/fea-cad-3.jpg", label: "CAD / FEA View 3" }
+        ]
+      }
+    };
+
+    const collageEl = document.getElementById("autoCollage");
+    const activeTitleEl = document.getElementById("activeTitle");
+    const activeSummaryEl = document.getElementById("activeSummary");
+    const activeSpecsEl = document.getElementById("activeSpecs");
+    const activeCountEl = document.getElementById("activeCount");
+
+    function renderCollage(catKey) {
+      const item = ASSEMBLIES[catKey];
+      if (!item) return;
+
+      activeTitleEl.textContent = item.title;
+      activeSummaryEl.textContent = item.summary;
+      activeSpecsEl.textContent = item.specs;
+      activeCountEl.textContent = `${item.images.length} Image${item.images.length === 1 ? "" : "s"} Configured`;
+
+      collageEl.setAttribute("data-count", String(item.images.length));
+      collageEl.innerHTML = "";
+
+      item.images.forEach((imgObj, idx) => {
         const tile = document.createElement("div");
         tile.className = "collage-tile";
 
         const img = document.createElement("img");
         img.src = imgObj.src;
-        img.alt = imgObj.label || `${fallbackTitle} ${idx + 1}`;
+        img.alt = imgObj.label || `${item.title} ${idx + 1}`;
         img.onload = () => tile.classList.add("has-img");
         img.onerror = () => tile.classList.remove("has-img");
 
@@ -788,294 +688,26 @@
 
         tile.appendChild(img);
         tile.appendChild(placeholder);
-        container.appendChild(tile);
+        collageEl.appendChild(tile);
 
         if (img.complete && img.naturalWidth > 0) tile.classList.add("has-img");
       });
-    }
 
-    // SLIDE 3 DATA: CAD Assemblies (add/remove images freely per part)
-    const CAD_PARTS = {
-      chassis: {
-        title: "Chassis & EV Structural Frame",
-        summary: "Trellis, double-cradle, and EV battery-integrated frame designs engineered for stiffness, packaging, and repeatable fabrication.",
-        arch: "Load-bearing tubular/structural frame with integrated battery pack mounting and steering head-tube alignment.",
-        mfg: "SolidWorks weldments/assemblies, ASME Y14.5 datums, fixture-ready joints, DFMA checked.",
-        fea: "Validated under static torsion, braking/bump load cases, and modal natural frequency checks.",
-        images: [
-          { src: "./images/chassis-1.jpg", label: "Chassis CAD 01" },
-          { src: "./images/chassis-2.jpg", label: "Chassis CAD 02" },
-          { src: "./images/chassis-3.jpg", label: "Chassis CAD 03" }
-        ]
-      },
-      suspension: {
-        title: "Suspension & Linkage Assembly",
-        summary: "Front fork and rear monoshock/linkage layouts designed for travel envelope clearance, suspension geometry, and OEM fitment.",
-        arch: "Monoshock/linkage kinematics and front-end packaging coordinated with suspension suppliers.",
-        mfg: "Bore/pivot datum callouts, ISO fit tolerances, and travel/fouling envelope verification.",
-        fea: "Checked for linkage/bracket stress under bump, rebound, and peak wheel loads.",
-        images: [
-          { src: "./images/suspension-1.jpg", label: "Suspension CAD 01" },
-          { src: "./images/suspension-2.jpg", label: "Suspension CAD 02" }
-        ]
-      },
-      swingarm: {
-        title: "Monoshock Swingarm Assembly",
-        summary: "CNC-milled 6061-T6 aluminum and tubular swingarms balancing torsional stiffness, unsprung mass, and rear axle alignment.",
-        arch: "Pocketed structural arm with pivot bearing bosses, shock mount clevis, and axle adjustment.",
-        mfg: "CNC machining / fabrication drawings, bearing bore tolerances, and stack-up control.",
-        fea: "Evaluated for lateral/torsional stiffness, pivot stress, and fatigue margin.",
-        images: [
-          { src: "./images/swingarm-1.jpg", label: "Swingarm CAD 01" },
-          { src: "./images/swingarm-2.jpg", label: "Swingarm CAD 02" },
-          { src: "./images/swingarm-3.jpg", label: "Swingarm CAD 03" }
-        ]
-      },
-      "triple-clamp": {
-        title: "Triple Clamp Assembly",
-        summary: "Upper and lower billet triple clamps engineered for fork stanchion alignment, pinch-bolt clamping, and steering precision.",
-        arch: "Machined yokes with stem/fork bore concentricity and pinch-bolt slot geometry.",
-        mfg: "Tight-tolerance CNC bore callouts, pinch-bolt clamping bosses, and stack-up validation.",
-        fea: "Checked for clamping deformation, steering load stress, and stiffness.",
-        images: [
-          { src: "./images/clamp-1.jpg", label: "Triple Clamp 01" },
-          { src: "./images/clamp-2.jpg", label: "Triple Clamp 02" },
-          { src: "./images/clamp-3.jpg", label: "Triple Clamp 03" },
-          { src: "./images/clamp-4.jpg", label: "Triple Clamp 04" }
-        ]
-      },
-      drivetrain: {
-        title: "Motor Mounts, Sprockets & Splines",
-        summary: "Motor mounting brackets, sprockets, and internal/external spline interfaces for concentric torque transfer and alignment.",
-        arch: "Rigid motor mounting interface, sprocket/drive alignment, and splined shaft/hub engagement.",
-        mfg: "Spline/bore concentricity tolerances, alignment callouts, and vendor interface drawings.",
-        fea: "Validated for peak motor torque transfer, mount stiffness, and vibration response.",
-        images: [
-          { src: "./images/drivetrain-1.jpg", label: "Drivetrain CAD 01" },
-          { src: "./images/drivetrain-2.jpg", label: "Drivetrain CAD 02" }
-        ]
-      },
-      plastics: {
-        title: "Plastics & Body Surfacing",
-        summary: "Exterior panels, shrouds, and protective covers developed with clean surfacing, draft angles, uniform wall stock, and mounting bosses.",
-        arch: "Aerodynamic/styled body covers and enclosures with structural mounting tabs and clearances.",
-        mfg: "Draft angles, uniform wall thickness, boss/rib rules, and FDM/tooling prototype checks.",
-        fea: "Checked for mount boss stiffness, wind/vibration deflection, and clip retention.",
-        images: [
-          { src: "./images/plastics-1.jpg", label: "Plastics CAD 01" },
-          { src: "./images/plastics-2.jpg", label: "Plastics CAD 02" }
-        ]
-      }
-    };
-
-    // SLIDE 4 DATA: Manufacturing (Jigs, Fixtures, BOM/MBOM, Reports)
-    const MFG_DATA = {
-      jigs: {
-        title: "Welding & Tube-Bending Jigs",
-        summary: "Custom welding assembly fixtures and LRA tube-bending jigs built to lock part geometry and cut shop-floor distortion.",
-        scope: "Welding fixtures, LRA tube-bending tooling, locators, clamps, and weld access clearances.",
-        std: "3-2-1 datum locating scheme, thermal distortion control, and repeatable clamping.",
-        out: "Accurate, repeatable sub-assemblies with faster cycle times and fewer rework loops.",
-        images: [
-          { src: "./images/jig-1.jpg", label: "Jig 01" },
-          { src: "./images/jig-2.jpg", label: "Jig 02" },
-          { src: "./images/jig-3.jpg", label: "Jig 03" },
-          { src: "./images/jig-4.jpg", label: "Jig 04" },
-          { src: "./images/jig-5.jpg", label: "Jig 05" }
-        ]
-      },
-      fixtures: {
-        title: "Verification & Inspection Fixtures",
-        summary: "Dimensional check fixtures and gauging setups for verifying critical datums, hole patterns, and sub-assembly alignment.",
-        scope: "Datum pins, check gauges, alignment blocks, and FDM/machined verification fixtures.",
-        std: "ASME Y14.5 datum alignment, tolerance stack-up verification, and repeatable inspection.",
-        out: "Fast go/no-go and datum checks between prototype builds and supplier deliveries.",
-        images: [
-          { src: "./images/fixture-1.jpg", label: "Fixture 01" },
-          { src: "./images/fixture-2.jpg", label: "Fixture 02" },
-          { src: "./images/fixture-3.jpg", label: "Fixture 03" }
-        ]
-      },
-      bom: {
-        title: "EBOM / MBOM & Change Control (ECR / ECN)",
-        summary: "Structured Engineering and Manufacturing BOMs, revision tracking, ECR/ECN workflows, and vendor coordination.",
-        scope: "EBOM to MBOM structuring, make-vs-buy breakdown, and engineering change notices/requests.",
-        std: "Revision traceability, part numbering discipline, and supplier drawing/spec alignment.",
-        out: "Clean handoffs from design release to procurement, fabrication, and assembly.",
-        images: [
-          { src: "./images/bom-1.jpg", label: "BOM / ECN 01" },
-          { src: "./images/bom-2.jpg", label: "BOM / ECN 02" }
-        ]
-      },
-      reports: {
-        title: "Engineering, DFMA & DFMEA Reports",
-        summary: "Structured design review reports, DFMA manufacturability evaluations, DFMEA risk tables, and FDM prototype summaries.",
-        scope: "Design reviews, DFMA/DFMEA documentation, tolerance stack-ups, and PLA/ABS/PETG/TPU prints.",
-        std: "Risk severity/occurrence/detection tracking and manufacturability trade-off records.",
-        out: "Clear technical sign-off packages for design freeze and production readiness.",
-        images: [
-          { src: "./images/report-1.jpg", label: "Report 01" },
-          { src: "./images/report-2.jpg", label: "Report 02" },
-          { src: "./images/report-3.jpg", label: "Report 03" }
-        ]
-      }
-    };
-
-    // SLIDE 5 DATA: Virtual Validation & FEA for Every CAD Component
-    const FEA_DATA = {
-      chassis: {
-        title: "Chassis & Frame — FEA Validation",
-        summary: "Static structural stiffness, peak road/braking load stress, and modal vibration analysis across chassis configurations.",
-        loads: "Torsional stiffness, frontal impact/braking, rear bump/rebound, and powertrain load paths.",
-        tools: "ANSA / HyperMesh meshing + ANSYS Workbench / APDL structural & modal solvers.",
-        criteria: "Factor of safety against yield, stiffness targets, and separation from excitation modes.",
-        images: [
-          { src: "./images/fea-chassis-1.jpg", label: "Chassis FEA 01" },
-          { src: "./images/fea-chassis-2.jpg", label: "Chassis FEA 02" },
-          { src: "./images/fea-chassis-3.jpg", label: "Chassis FEA 03" }
-        ]
-      },
-      suspension: {
-        title: "Suspension & Linkage — FEA Validation",
-        summary: "Structural stress and load-transfer simulation on suspension brackets and linkage elements across travel extremes.",
-        loads: "Peak shock/damper reaction forces, linkage articulation angles, and dynamic road inputs.",
-        tools: "ANSA / HyperMesh + ANSYS structural & dynamic load-case evaluation.",
-        criteria: "Yield/fatigue safety margins and low bracket deflection under peak travel loads.",
-        images: [
-          { src: "./images/fea-suspension-1.jpg", label: "Suspension FEA 01" },
-          { src: "./images/fea-suspension-2.jpg", label: "Suspension FEA 02" }
-        ]
-      },
-      swingarm: {
-        title: "Swingarm — Static & Structural FEA",
-        summary: "Static structural and stiffness FEA on CNC and tubular swingarms under rear axle and suspension loads.",
-        loads: "Vertical axle bump, braking/acceleration torque reaction, and lateral cornering loads.",
-        tools: "ANSA / HyperMesh + ANSYS Workbench static structural & stiffness simulation.",
-        criteria: "Controlled arm deflection, stress limits around pivot/axle zones, and low unsprung weight.",
-        images: [
-          { src: "./images/fea-swingarm-1.jpg", label: "Swingarm FEA 01" },
-          { src: "./images/fea-swingarm-2.jpg", label: "Swingarm FEA 02" },
-          { src: "./images/fea-swingarm-3.jpg", label: "Swingarm FEA 03" }
-        ]
-      },
-      "triple-clamp": {
-        title: "Triple Clamp — Static & Clamping FEA",
-        summary: "FEA validation of upper and lower triple clamps for clamping stress, fork bore integrity, and steering loads.",
-        loads: "Pinch-bolt preload, steering/braking bending moments, and front-end impact loads.",
-        tools: "ANSA / HyperMesh + ANSYS Workbench nonlinear/linear structural checks.",
-        criteria: "Uniform bore clamping without over-stressing pinch slots or steering stem interfaces.",
-        images: [
-          { src: "./images/fea-clamp-1.jpg", label: "Clamp FEA 01" },
-          { src: "./images/fea-clamp-2.jpg", label: "Clamp FEA 02" }
-        ]
-      },
-      drivetrain: {
-        title: "Motor Mounts & Drivetrain — FEA Validation",
-        summary: "Structural, modal, and harmonic response checks on motor mounts and drivetrain load interfaces.",
-        loads: "Peak motor torque reaction, mount bracket loads, and operating frequency excitation.",
-        tools: "ANSA / HyperMesh + ANSYS Workbench structural, modal & harmonic simulation.",
-        criteria: "Low deflection for chain/belt alignment and avoidance of resonance bands.",
-        images: [
-          { src: "./images/fea-drivetrain-1.jpg", label: "Drivetrain FEA 01" },
-          { src: "./images/fea-drivetrain-2.jpg", label: "Drivetrain FEA 02" }
-        ]
-      },
-      plastics: {
-        title: "Plastics & Covers — FEA Validation",
-        summary: "Structural and vibration/deflection checks on body panels, brackets, and mounting bosses.",
-        loads: "Fastener/boss loads, wind/aerodynamic pressure, and chassis vibration inputs.",
-        tools: "ANSYS structural/modal checks paired with DFMA/DFMEA review.",
-        criteria: "No boss cracking or excessive panel flutter within operating speed/load envelopes.",
-        images: [
-          { src: "./images/fea-plastics-1.jpg", label: "Plastics FEA 01" },
-          { src: "./images/fea-plastics-2.jpg", label: "Plastics FEA 02" }
-        ]
-      }
-    };
-
-    // Render Slide 3 Part CAD
-    let currentPart = "chassis";
-    function renderPartSlide(partKey, scrollToSlide = false) {
-      const item = CAD_PARTS[partKey];
-      if (!item) return;
-      currentPart = partKey;
-
-      document.getElementById("partSlideHeading").textContent = `${item.title} · CAD Slide`;
-      document.getElementById("partTitle").textContent = item.title;
-      document.getElementById("partSummary").textContent = item.summary;
-      document.getElementById("partSpecArch").textContent = item.arch;
-      document.getElementById("partSpecMfg").textContent = item.mfg;
-      document.getElementById("partSpecFea").textContent = item.fea;
-      document.getElementById("partCount").textContent = `${item.images.length} Image${item.images.length === 1 ? "" : "s"}`;
-
-      buildCollage(document.getElementById("partCollage"), item.images, item.title);
-
-      document.querySelectorAll("#partPills .pill, #slide3PartTabs .pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.part === partKey);
-      });
-
-      // Also sync Slide 5 FEA tab to the selected part for convenience
-      if (FEA_DATA[partKey]) renderFeaSlide(partKey, false);
-
-      if (scrollToSlide) {
-        document.getElementById("slide-3").scrollIntoView({ behavior: "smooth" });
-      }
-    }
-
-    function openPartSlide(partKey) {
-      renderPartSlide(partKey, true);
-    }
-
-    document.querySelectorAll("#partPills .pill, #slide3PartTabs .pill").forEach((btn) => {
-      btn.addEventListener("click", () => renderPartSlide(btn.dataset.part, false));
-    });
-
-    // Render Slide 4 Manufacturing
-    function renderMfgSlide(mfgKey) {
-      const item = MFG_DATA[mfgKey];
-      if (!item) return;
-      document.getElementById("mfgTitle").textContent = item.title;
-      document.getElementById("mfgSummary").textContent = item.summary;
-      document.getElementById("mfgSpecScope").textContent = item.scope;
-      document.getElementById("mfgSpecStd").textContent = item.std;
-      document.getElementById("mfgSpecOut").textContent = item.out;
-      document.getElementById("mfgCount").textContent = `${item.images.length} Image${item.images.length === 1 ? "" : "s"}`;
-      buildCollage(document.getElementById("mfgCollage"), item.images, item.title);
-
-      document.querySelectorAll("#mfgPills .pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.mfg === mfgKey);
+      document.querySelectorAll("#categoryPills .pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.cat === catKey);
       });
     }
 
-    document.querySelectorAll("#mfgPills .pill").forEach((btn) => {
-      btn.addEventListener("click", () => renderMfgSlide(btn.dataset.mfg));
-    });
-
-    // Render Slide 5 FEA Validation
-    function renderFeaSlide(feaKey) {
-      const item = FEA_DATA[feaKey];
-      if (!item) return;
-      document.getElementById("feaTitle").textContent = item.title;
-      document.getElementById("feaSummary").textContent = item.summary;
-      document.getElementById("feaSpecLoads").textContent = item.loads;
-      document.getElementById("feaSpecTools").textContent = item.tools;
-      document.getElementById("feaSpecCriteria").textContent = item.criteria;
-      document.getElementById("feaCount").textContent = `${item.images.length} Image${item.images.length === 1 ? "" : "s"}`;
-      buildCollage(document.getElementById("feaCollage"), item.images, item.title);
-
-      document.querySelectorAll("#feaPills .pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.fea === feaKey);
-      });
+    function selectAssembly(catKey) {
+      renderCollage(catKey);
+      document.getElementById("showcase").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    document.querySelectorAll("#feaPills .pill").forEach((btn) => {
-      btn.addEventListener("click", () => renderFeaSlide(btn.dataset.fea));
+    document.querySelectorAll("#categoryPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => renderCollage(pill.dataset.cat));
     });
 
-    // Initial renders
-    renderPartSlide(currentPart, false);
-    renderMfgSlide("jigs");
-    renderFeaSlide("chassis");
+    renderCollage("chassis");
   </script>
 </body>
 </html>
