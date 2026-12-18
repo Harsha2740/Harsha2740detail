@@ -229,6 +229,7 @@
       font-size: 11px;
       color: var(--text-secondary);
     }
+    .toolbar-controls { display: flex; flex-wrap: wrap; gap: 8px; }
     .bike-canvas {
       width: 100%;
       height: 490px;
@@ -404,7 +405,7 @@
             <div class="eyebrow">Slide 01 · Automotive Product Development · Bengaluru</div>
             <h1>Harsha K V</h1>
             <p class="hero-sub">
-              End-to-end Automotive Product Development Engineer specializing in electric two-wheeler vehicle architecture, structural chassis systems, suspension and drivetrain integration, welding/tube-bending tooling, ECN/ECR change control, DFMA/DFE, and virtual FEA validation from concept through SOP.
+              End-to-end Automotive Product Development Engineer specializing in electric two-wheeler vehicle architecture, structural frames, suspension and drivetrain integration, welding/tube-bending tooling, ECN/ECR change control, DFMA/DFE, and virtual FEA validation from concept through SOP.
             </p>
             <div class="pills">
               <span class="pill">Automotive Design</span>
@@ -415,7 +416,7 @@
               <span class="pill">ASME Y14.5 GD&amp;T</span>
               <span class="pill">ISO Standards</span>
               <span class="pill">Tolerance Stack-Up</span>
-              <span class="pill">Chassis &amp; Structural Design</span>
+              <span class="pill">Two-Wheeler Structural Chassis</span>
               <span class="pill">Suspension Kinematics</span>
               <span class="pill">DFMA &amp; DFE</span>
               <span class="pill">DFMEA</span>
@@ -468,16 +469,21 @@
             <h2 class="section-title">Naked Sports EV — Dimensioned Elevation</h2>
           </div>
           <p class="section-desc">
-            Hover or click directly on any assembly—or use the selector below—to inspect its engineering specs, hardware views, and FEA validation.
+            Interactive anti-dive front fork compression and anti-squat rear monoshock/linkage travel. Hover or click any assembly to open its specs and FEA validation.
           </p>
         </div>
 
         <div class="bike-stage">
           <div class="bike-toolbar">
-            <span id="hoverReadout">LENGTH 2020 mm · WB 1385 mm · RAKE 24.5° · TRAIL 98 mm · SEAT 810 mm · GC 165 mm</span>
-            <button type="button" class="btn" id="toggleSketchMotion">Pause Motion</button>
+            <span id="hoverReadout">ANTI-DIVE FORK + ANTI-SQUAT MONOSHOCK · WB 1385 mm · RAKE 24.5° · TRAIL 98 mm · SEAT 810 mm</span>
+            <div class="toolbar-controls">
+              <button type="button" class="btn active" data-state="cycle">Dynamic Cycle</button>
+              <button type="button" class="btn" data-state="dive">Anti-Dive (Brake)</button>
+              <button type="button" class="btn" data-state="squat">Anti-Squat (Accel)</button>
+              <button type="button" class="btn" id="toggleSketchMotion">Pause</button>
+            </div>
           </div>
-          <canvas id="bikeSketchCanvas" class="bike-canvas" aria-label="Dimensioned automotive studio sketch of a naked sports EV motorcycle"></canvas>
+          <canvas id="bikeSketchCanvas" class="bike-canvas" aria-label="Dimensioned automotive studio sketch with anti-dive and anti-squat suspension"></canvas>
         </div>
 
         <div class="hotspot-bar" id="partPills">
@@ -690,14 +696,17 @@
       profileImg.src = URL.createObjectURL(file);
     });
 
-    // High-Craft Automotive Studio Sketch Renderer (Canvas) with Full Dimensions
+    // High-Craft Studio Sketch with Anti-Dive, Anti-Squat, Caliper & Coil Spring
     (function initBikeSketch() {
       const canvas = document.getElementById("bikeSketchCanvas");
       const ctx = canvas.getContext("2d");
       const readout = document.getElementById("hoverReadout");
       const toggleBtn = document.getElementById("toggleSketchMotion");
+      const stateBtns = document.querySelectorAll(".toolbar-controls .btn[data-state]");
 
       let paused = false;
+      let mode = "cycle";
+      let phase = 0;
       let wheelAngle = 0;
       let hoveredPart = null;
       let activePart = "chassis";
@@ -705,7 +714,14 @@
 
       toggleBtn.addEventListener("click", () => {
         paused = !paused;
-        toggleBtn.textContent = paused ? "Resume Motion" : "Pause Motion";
+        toggleBtn.textContent = paused ? "Resume" : "Pause";
+      });
+
+      stateBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.state;
+          stateBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        });
       });
 
       function resize() {
@@ -723,8 +739,8 @@
         ctx.translate(x, y);
 
         const tireGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.45, 0, 0, r * 1.05);
-        tireGrad.addColorStop(0, "#343434");
-        tireGrad.addColorStop(0.68, "#101010");
+        tireGrad.addColorStop(0, "#3a3a3a");
+        tireGrad.addColorStop(0.68, "#121212");
         tireGrad.addColorStop(1, "#050505");
 
         ctx.beginPath();
@@ -736,7 +752,7 @@
         ctx.beginPath();
         ctx.arc(0, 0, r + (isRear ? 13 : 11), 0, Math.PI * 2);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.strokeStyle = "rgba(255,255,255,0.32)";
         ctx.stroke();
 
         ctx.rotate(angle);
@@ -744,7 +760,7 @@
         ctx.beginPath();
         ctx.arc(0, 0, r - (isRear ? 15 : 13), 0, Math.PI * 2);
         ctx.lineWidth = 3.5;
-        ctx.strokeStyle = highlight ? "#ffffff" : "#d8d8d8";
+        ctx.strokeStyle = highlight ? "#ffffff" : "#dcdcdc";
         ctx.stroke();
 
         for (let i = 0; i < 5; i++) {
@@ -757,42 +773,102 @@
           ctx.moveTo(14, 0);
           ctx.lineTo(r - 22, 6);
           ctx.lineWidth = 2.6;
-          ctx.strokeStyle = "rgba(235,235,235,0.82)";
+          ctx.strokeStyle = "rgba(235,235,235,0.85)";
           ctx.stroke();
           ctx.restore();
         }
 
         ctx.beginPath();
-        ctx.arc(0, 0, r * 0.54, 0, Math.PI * 2);
+        ctx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
         ctx.setLineDash([7, 5]);
-        ctx.lineWidth = isRear ? 4 : 2.5;
-        ctx.strokeStyle = "rgba(255,255,255,0.72)";
+        ctx.lineWidth = isRear ? 4 : 2.6;
+        ctx.strokeStyle = "rgba(255,255,255,0.78)";
         ctx.stroke();
         ctx.setLineDash([]);
 
         ctx.restore();
 
+        // Front radial brake caliper + mounting lug
         if (!isRear) {
           ctx.save();
           ctx.translate(x, y);
-          ctx.rotate(-0.65);
-          ctx.fillStyle = "#1c1c1c";
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.4;
+          ctx.rotate(-0.52);
+          ctx.strokeStyle = "#d8d8d8";
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.roundRect(r * 0.42, -11, 24, 22, 4);
+          ctx.moveTo(22, -6);
+          ctx.lineTo(r * 0.56, -6);
+          ctx.stroke();
+
+          ctx.fillStyle = "#262626";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.rect(r * 0.44, -14, 26, 24);
           ctx.fill();
           ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(r * 0.48, -9, 6, 14);
           ctx.restore();
         }
 
+        // Axle hub
         ctx.beginPath();
-        ctx.arc(x, y, 11, 0, Math.PI * 2);
-        ctx.fillStyle = "#0a0a0a";
+        ctx.arc(x, y, 11.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#111111";
         ctx.fill();
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.strokeStyle = "#ffffff";
         ctx.stroke();
+      }
+
+      function drawCoilSpring(x1, y1, x2, y2, coils, radius) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy;
+        const ny = ux;
+
+        ctx.save();
+        ctx.strokeStyle = "#9e9e9e";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        const steps = coils * 2;
+        for (let i = 0; i < steps; i++) {
+          const t0 = i / steps;
+          const t1 = (i + 1) / steps;
+          const side = i % 2 === 0 ? 1 : -1;
+          const p0x = x1 + dx * t0;
+          const p0y = y1 + dy * t0;
+          const p1x = x1 + dx * t1;
+          const p1y = y1 + dy * t1;
+          const mx = (p0x + p1x) * 0.5 + nx * radius * side;
+          const my = (p0y + p1y) * 0.5 + ny * radius * side;
+
+          ctx.strokeStyle = side > 0 ? "#ffffff" : "#707070";
+          ctx.lineWidth = side > 0 ? 3.8 : 2.6;
+          ctx.beginPath();
+          ctx.moveTo(p0x, p0y);
+          ctx.quadraticCurveTo(mx, my, p1x, p1y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#1c1c1c";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(x1 + nx * 12 - 6, y1 + ny * 12 - 12, 12, 24, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
       }
 
       function drawDimArrow(x1, y1, x2, y2) {
@@ -863,7 +939,23 @@
 
         hitboxes.length = 0;
 
-        // Ground datum & floor reflection
+        let dive = 0;
+        let squat = 0;
+        if (mode === "dive") {
+          dive = 0.85;
+          squat = -0.25;
+        } else if (mode === "squat") {
+          dive = -0.2;
+          squat = 0.85;
+        } else {
+          dive = 0.45 + 0.45 * Math.sin(phase);
+          squat = 0.45 + 0.45 * Math.sin(phase + Math.PI * 0.85);
+        }
+
+        const pitchRad = (dive - squat) * 0.022;
+        const chassisDropY = (dive * 6 + squat * 4);
+
+        // Ground datum
         const floorGrad = ctx.createLinearGradient(0, 392, 0, 428);
         floorGrad.addColorStop(0, "rgba(255,255,255,0.16)");
         floorGrad.addColorStop(1, "rgba(255,255,255,0)");
@@ -877,22 +969,18 @@
         ctx.lineTo(925, 394);
         ctx.stroke();
 
-        // Full Automotive Engineering Dimensions
+        // Dimensions
         ctx.save();
         ctx.strokeStyle = "rgba(255,255,255,0.34)";
         ctx.lineWidth = 0.9;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
-        // Overall length extensions (front tire edge 141 to rear tire edge 833)
         ctx.moveTo(141, 306); ctx.lineTo(141, 470);
         ctx.moveTo(833, 306); ctx.lineTo(833, 470);
-        // Wheelbase extensions
         ctx.moveTo(230, 306); ctx.lineTo(230, 444);
         ctx.moveTo(742, 306); ctx.lineTo(742, 444);
-        // Rake & Trail extensions
         ctx.moveTo(314, 114); ctx.lineTo(314, 394);
         ctx.moveTo(328, 86);  ctx.lineTo(186, 394);
-        // Seat height extension
         ctx.moveTo(570, 134); ctx.lineTo(886, 134);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -919,6 +1007,12 @@
         drawWheel(230, 306, 78, false, wheelAngle, hoveredPart === "suspension");
         drawWheel(742, 306, 78, true, wheelAngle, hoveredPart === "swingarm");
 
+        // Sprung Chassis Group
+        ctx.save();
+        ctx.translate(494, 144 + chassisDropY);
+        ctx.rotate(pitchRad);
+        ctx.translate(-494, -144);
+
         // 05 DRIVETRAIN
         ctx.save();
         ctx.strokeStyle = hoveredPart === "drivetrain" ? "#ffffff" : "rgba(255,255,255,0.78)";
@@ -926,8 +1020,8 @@
         ctx.setLineDash([7, 5]);
         ctx.lineDashOffset = -wheelAngle * 18;
         ctx.beginPath();
-        ctx.moveTo(514, 263); ctx.lineTo(742, 274);
-        ctx.moveTo(514, 305); ctx.lineTo(742, 336);
+        ctx.moveTo(514, 263); ctx.lineTo(742, 276 - squat * 14);
+        ctx.moveTo(514, 305); ctx.lineTo(742, 336 - squat * 14);
         ctx.stroke();
         ctx.setLineDash([]);
 
@@ -950,24 +1044,87 @@
         hitboxes.push({ key: "drivetrain", x: 476, y: 248, w: 78, h: 72, label: "05 Motor & Sprocket" });
 
         // 03 SWINGARM
+        const rearAxleY = 306 - squat * 14;
         ctx.save();
-        const armGrad = ctx.createLinearGradient(548, 272, 742, 316);
-        armGrad.addColorStop(0, "#2b2b2b");
-        armGrad.addColorStop(0.55, "#141414");
-        armGrad.addColorStop(1, "#090909");
+        const armGrad = ctx.createLinearGradient(548, 272, 742, rearAxleY + 12);
+        armGrad.addColorStop(0, "#333333");
+        armGrad.addColorStop(0.55, "#191919");
+        armGrad.addColorStop(1, "#0c0c0c");
         ctx.beginPath();
         ctx.moveTo(548, 272);
-        ctx.quadraticCurveTo(648, 283, 742, 297);
-        ctx.lineTo(742, 317);
-        ctx.quadraticCurveTo(644, 308, 548, 299);
+        ctx.quadraticCurveTo(648, 282 - squat * 8, 742, rearAxleY - 9);
+        ctx.lineTo(742, rearAxleY + 11);
+        ctx.quadraticCurveTo(644, 306 - squat * 6, 548, 299);
         ctx.closePath();
         ctx.fillStyle = armGrad;
         ctx.fill();
-        ctx.lineWidth = hoveredPart === "swingarm" ? 3 : 2.2;
+        ctx.lineWidth = hoveredPart === "swingarm" ? 3 : 2.4;
+        ctx.strokeStyle = "rgba(255,255,255,0.92)";
+        ctx.stroke();
+
+        // Pivot bolt boss
+        ctx.beginPath();
+        ctx.arc(548, 286, 8, 0, Math.PI * 2);
+        ctx.fillStyle = "#121212";
+        ctx.fill();
+        ctx.lineWidth = 2;
         ctx.strokeStyle = "#ffffff";
         ctx.stroke();
         ctx.restore();
-        hitboxes.push({ key: "swingarm", x: 548, y: 270, w: 196, h: 50, label: "03 Swingarm" });
+        hitboxes.push({ key: "swingarm", x: 548, y: 268, w: 196, h: 52, label: "03 Swingarm" });
+
+        // 02 REAR MONOSHOCK + LINKAGE
+        const shockTopX = 524;
+        const shockTopY = 166;
+        const shockBotX = 608 - squat * 8;
+        const shockBotY = 266 - squat * 18;
+        ctx.save();
+        drawCoilSpring(shockTopX, shockTopY, shockBotX, shockBotY, 7, 9.5);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3.4;
+        ctx.beginPath();
+        ctx.moveTo(548, 286);
+        ctx.lineTo(shockBotX, shockBotY);
+        ctx.lineTo(642, 296 - squat * 10);
+        ctx.stroke();
+        ctx.restore();
+
+        // 02 FRONT USD FORK
+        const forkCompress = dive * 22;
+        const forkVecX = 230 - 314;
+        const forkVecY = 306 - 124;
+        const forkLen = Math.hypot(forkVecX, forkVecY);
+        const fux = forkVecX / forkLen;
+        const fuy = forkVecY / forkLen;
+        const midX = 314 + fux * (forkLen * 0.56);
+        const midY = 124 + fuy * (forkLen * 0.56);
+        const axleTargetX = 230 + fux * forkCompress;
+        const axleTargetY = 306 + fuy * forkCompress;
+
+        ctx.save();
+        const outerGrad = ctx.createLinearGradient(314, 124, midX, midY);
+        outerGrad.addColorStop(0, "#424242");
+        outerGrad.addColorStop(0.5, "#1d1d1d");
+        outerGrad.addColorStop(1, "#0d0d0d");
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(314, 124);
+        ctx.lineTo(midX, midY);
+        ctx.lineWidth = hoveredPart === "suspension" ? 18 : 16;
+        ctx.strokeStyle = outerGrad;
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(midX, midY);
+        ctx.lineTo(axleTargetX, axleTargetY);
+        ctx.lineWidth = 10.5;
+        ctx.strokeStyle = "#e2e2e2";
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "suspension", x: 222, y: 124, w: 105, h: 190, label: "02 Suspension" });
 
         // 01 CHASSIS
         ctx.save();
@@ -1003,27 +1160,6 @@
         ctx.stroke();
         ctx.restore();
         hitboxes.push({ key: "chassis", x: 322, y: 134, w: 235, h: 162, label: "01 Chassis & EV Frame" });
-
-        // 02 SUSPENSION
-        ctx.save();
-        const forkGrad = ctx.createLinearGradient(312, 126, 230, 306);
-        forkGrad.addColorStop(0, "#ffffff");
-        forkGrad.addColorStop(0.5, "#8f8f8f");
-        forkGrad.addColorStop(1, "#3b3b3b");
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(314, 124); ctx.lineTo(230, 306);
-        ctx.lineWidth = hoveredPart === "suspension" ? 15 : 13;
-        ctx.strokeStyle = forkGrad;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(524, 166); ctx.lineTo(608, 266);
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = "#ffffff";
-        ctx.stroke();
-        ctx.restore();
-        hitboxes.push({ key: "suspension", x: 222, y: 124, w: 105, h: 190, label: "02 Suspension" });
 
         // 04 TRIPLE CLAMP & HANDLEBARS
         ctx.save();
@@ -1112,18 +1248,20 @@
         ctx.restore();
         hitboxes.push({ key: "plastics", x: 325, y: 76, w: 445, h: 78, label: "06 Plastics" });
 
-        // Clean callouts
+        // Callouts
         drawCallout(420, 138, 420, 56, "01 Chassis & EV Frame", "chassis");
-        drawCallout(565, 212, 595, 68, "02 Suspension", "suspension");
-        drawCallout(654, 294, 680, 366, "03 Swingarm", "swingarm");
+        drawCallout((shockTopX + shockBotX) * 0.5, (shockTopY + shockBotY) * 0.5, 595, 68, "02 Suspension", "suspension");
+        drawCallout(654, 294 - squat * 8, 680, 366, "03 Swingarm", "swingarm");
         drawCallout(302, 114, 204, 56, "04 Triple Clamp & Bars", "triple-clamp");
         drawCallout(514, 315, 514, 366, "05 Motor & Sprocket", "drivetrain");
         drawCallout(714, 122, 800, 56, "06 Plastics", "plastics");
 
         ctx.restore();
+        ctx.restore();
 
         if (!paused) {
-          wheelAngle = (wheelAngle + 0.012) % (Math.PI * 2);
+          phase = (phase + 0.032) % (Math.PI * 2);
+          wheelAngle = (wheelAngle + 0.014) % (Math.PI * 2);
         }
         requestAnimationFrame(render);
       }
@@ -1147,7 +1285,7 @@
         hoveredPart = hit ? hit.key : null;
         readout.textContent = hit
           ? `CLICK TO OPEN · ${hit.label.toUpperCase()}`
-          : "LENGTH 2020 mm · WB 1385 mm · RAKE 24.5° · TRAIL 98 mm · SEAT 810 mm · GC 165 mm";
+          : "ANTI-DIVE FORK + ANTI-SQUAT MONOSHOCK · WB 1385 mm · RAKE 24.5° · TRAIL 98 mm · SEAT 810 mm";
       });
 
       canvas.addEventListener("click", (e) => {
@@ -1202,8 +1340,8 @@
       },
       suspension: {
         title: "Suspension & Linkage Assembly",
-        summary: "Front fork and rear monoshock/linkage layouts designed for travel envelope clearance, suspension geometry, and OEM fitment.",
-        arch: "Monoshock/linkage kinematics and front-end packaging coordinated with suspension suppliers.",
+        summary: "Front USD forks and rear monoshock/linkage layouts tuned for anti-dive braking control, anti-squat acceleration, and OEM fitment.",
+        arch: "Progressive linkage kinematics and front-end packaging coordinated with suspension suppliers.",
         mfg: "Bore/pivot datum callouts, ISO fit tolerances, and travel/fouling envelope verification.",
         fea: "Checked for linkage/bracket stress under bump, rebound, and peak wheel loads.",
         images: [
