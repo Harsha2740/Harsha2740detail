@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harsha K V — Mechanical Design &amp; EV Hardware Portfolio</title>
+  <title>Harsha K V — Automotive Product Development Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -209,12 +209,14 @@
       gap: 8px;
     }
 
-    /* Slide 2: Clean Engineering Elevation */
+    /* Slide 2: Studio Sketch Stage */
     .bike-stage {
       border: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at 50% 50%, #0d0d0d 0%, #020202 82%);
+      background:
+        radial-gradient(ellipse 75% 55% at 52% 60%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 55%, #020202 100%);
       padding: 20px;
       overflow: hidden;
+      position: relative;
     }
     .bike-toolbar {
       display: flex;
@@ -227,56 +229,18 @@
       font-size: 11px;
       color: var(--text-secondary);
     }
-    .bike-svg {
+    .bike-canvas {
       width: 100%;
-      max-height: 490px;
+      height: 490px;
       display: block;
-      margin: 0 auto;
+      cursor: pointer;
     }
-    .ev-part { cursor: pointer; transition: opacity 0.2s ease; }
-    .ev-part:hover { opacity: 0.92; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45)); }
-    .ev-part text {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      fill: #ffffff;
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-    .ev-label-line {
-      stroke: rgba(255, 255, 255, 0.42);
-      stroke-width: 0.9;
-      stroke-dasharray: 2 3;
-      pointer-events: none;
-    }
-    .dim-line {
-      stroke: rgba(255, 255, 255, 0.36);
-      stroke-width: 0.85;
-      pointer-events: none;
-    }
-    .dim-ext {
-      stroke: rgba(255, 255, 255, 0.2);
-      stroke-width: 0.7;
-      stroke-dasharray: 3 3;
-      pointer-events: none;
-    }
-    .dim-text {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      fill: rgba(255, 255, 255, 0.68);
-      pointer-events: none;
-    }
-    .road-scroll { animation: roadCrawl 3.2s linear infinite; }
-    .paused .road-scroll, .paused .chain-crawl { animation-play-state: paused; }
-    @keyframes roadCrawl {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -48; }
-    }
-    .chain-crawl { animation: chainCrawl 2.2s linear infinite; }
-    @keyframes chainCrawl {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -24; }
+    @media (max-width: 760px) { .bike-canvas { height: 340px; } }
+    .hotspot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     /* Slide Panels */
@@ -423,7 +387,7 @@
       <nav class="nav-links">
         <a href="#slide-1">01 Intro</a>
         <a href="#slide-2">02 EV Bike</a>
-        <a href="#slide-3">03 CAD Detail</a>
+        <a href="#slide-3">03 Assembly</a>
         <a href="#slide-4">04 Mfg &amp; BOM</a>
         <a href="#slide-5">05 FEA Validation</a>
         <a href="#contact" class="nav-cta">Contact</a>
@@ -437,42 +401,42 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow">Slide 01 · Introduction · Bengaluru, India</div>
+            <div class="eyebrow">Slide 01 · Automotive Product Development · Bengaluru</div>
             <h1>Harsha K V</h1>
             <p class="hero-sub">
-              Mechanical Design Engineer specializing in automotive structural design, electric two-wheeler chassis architectures, CNC-milled swingarms and triple clamps, drivetrain components, welding and tube-bending fixtures, ECN/ECR change control, and DFMA/DFE execution.
+              End-to-end Automotive Product Development Engineer specializing in electric two-wheeler vehicle architecture, structural chassis systems, suspension and drivetrain integration, welding/tube-bending tooling, ECN/ECR change control, DFMA/DFE, and virtual FEA validation from concept through SOP.
             </p>
             <div class="pills">
-              <span class="pill">SolidWorks</span>
+              <span class="pill">Automotive Design</span>
+              <span class="pill">Automotive Product Development</span>
               <span class="pill">CATIA</span>
+              <span class="pill">SolidWorks</span>
               <span class="pill">Basic Class-A / Surfacing</span>
-              <span class="pill">ANSA / HyperMesh</span>
-              <span class="pill">ANSYS FEA Validation</span>
-              <span class="pill">Automotive Structural Design</span>
-              <span class="pill">Chassis &amp; BIW</span>
-              <span class="pill">Suspension Kinematics</span>
               <span class="pill">ASME Y14.5 GD&amp;T</span>
               <span class="pill">ISO Standards</span>
               <span class="pill">Tolerance Stack-Up</span>
+              <span class="pill">Chassis &amp; Structural Design</span>
+              <span class="pill">Suspension Kinematics</span>
               <span class="pill">DFMA &amp; DFE</span>
               <span class="pill">DFMEA</span>
               <span class="pill">ECN / ECR Reports</span>
               <span class="pill">BOM / MBOM</span>
-              <span class="pill">CNC &amp; Fixtures</span>
-              <span class="pill">FDM 3D Printing</span>
+              <span class="pill">ANSA / HyperMesh</span>
+              <span class="pill">ANSYS FEA Validation</span>
+              <span class="pill">Vendor &amp; Prototype Sourcing</span>
             </div>
             <div class="hero-metrics">
               <div class="metric-box">
-                <div class="metric-val">CAD Assemblies</div>
-                <div class="metric-lbl">Multi-View Hardware Gallery</div>
+                <div class="metric-val">Concept → SOP</div>
+                <div class="metric-lbl">End-to-End Automotive NPD</div>
               </div>
               <div class="metric-box">
-                <div class="metric-val">Jigs &amp; BOM</div>
-                <div class="metric-lbl">Fixtures, EBOM/MBOM &amp; ECN</div>
+                <div class="metric-val">DFMA · ECN / ECR</div>
+                <div class="metric-lbl">Tooling, Jigs &amp; BOM Control</div>
               </div>
               <div class="metric-box">
-                <div class="metric-val">FEA Validation</div>
-                <div class="metric-lbl">Every CAD Part Simulated</div>
+                <div class="metric-val">FEA Sign-Off</div>
+                <div class="metric-lbl">Structural &amp; Modal Validation</div>
               </div>
             </div>
           </div>
@@ -486,7 +450,7 @@
               </div>
             </div>
             <div class="profile-meta">
-              <span>HARSHA K V · EV R&amp;D</span>
+              <span>HARSHA K V · NPD R&amp;D</span>
               <button type="button" class="pill" id="pickPhotoBtn" style="padding: 4px 8px; font-size: 10px;">Test Photo</button>
               <input type="file" id="photoInput" accept="image/*" hidden />
             </div>
@@ -495,192 +459,28 @@
       </div>
     </section>
 
-    <!-- SLIDE 02: CLEAN ENGINEERING ELEVATION -->
+    <!-- SLIDE 02: STUDIO SKETCH ELEVATION (CANVAS RENDERED) -->
     <section class="portfolio-slide" id="slide-2">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Slide 02 · Vehicle Architecture &amp; Geometry</div>
-            <h2 class="section-title">Engineering Elevation &amp; Interactive Assemblies</h2>
+            <div class="eyebrow">Slide 02 · Vehicle Architecture &amp; Hardpoints</div>
+            <h2 class="section-title">Naked Sports EV — Dimensioned Elevation</h2>
           </div>
           <p class="section-desc">
-            Select any structural or powertrain assembly on the elevation to open its CAD drawings, specifications, and FEA sign-off on Slide 03.
+            Hover or click directly on any assembly—or use the selector below—to inspect its engineering specs, hardware views, and FEA validation.
           </p>
         </div>
 
-        <div class="bike-stage" id="bikeStage">
+        <div class="bike-stage">
           <div class="bike-toolbar">
-            <span>NAKED SPORTS EV · REFERENCE ELEVATION</span>
-            <button type="button" class="btn" id="toggleMotionBtn">Pause Spin</button>
+            <span id="hoverReadout">LENGTH 2020 mm · WB 1385 mm · RAKE 24.5° · TRAIL 98 mm · SEAT 810 mm · GC 165 mm</span>
+            <button type="button" class="btn" id="toggleSketchMotion">Pause Motion</button>
           </div>
-
-          <svg class="bike-svg" viewBox="0 0 1000 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clean engineering elevation of a naked sports EV motorcycle">
-            <defs>
-              <marker id="dimArrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1 L 8 4 L 0 7 z" fill="rgba(255,255,255,0.5)" />
-              </marker>
-              <linearGradient id="tireGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#242424" />
-                <stop offset="50%" stop-color="#0b0b0b" />
-                <stop offset="100%" stop-color="#1c1c1c" />
-              </linearGradient>
-              <linearGradient id="forkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#a8a8a8" />
-                <stop offset="50%" stop-color="#f2f2f2" />
-                <stop offset="100%" stop-color="#4e4e4e" />
-              </linearGradient>
-              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#2a2a2a" />
-                <stop offset="100%" stop-color="#090909" />
-              </linearGradient>
-            </defs>
-
-            <!-- Ground Datum & Subtle Motion Line -->
-            <line x1="70" y1="398" x2="930" y2="398" stroke="rgba(255,255,255,0.42)" stroke-width="1.1" />
-            <line class="road-scroll" x1="70" y1="406" x2="930" y2="406" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="14 14" />
-
-            <!-- DIMENSIONS -->
-            <line class="dim-ext" x1="230" y1="306" x2="230" y2="444" />
-            <line class="dim-ext" x1="742" y1="306" x2="742" y2="444" />
-            <line class="dim-line" x1="232" y1="436" x2="740" y2="436" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-            <rect x="422" y="427" width="128" height="18" fill="#030303" />
-            <text class="dim-text" x="486" y="439" text-anchor="middle">WHEELBASE · 1385 mm</text>
-
-            <line class="dim-ext" x1="312" y1="112" x2="312" y2="398" />
-            <line class="dim-ext" x1="322" y1="88" x2="188" y2="398" stroke="rgba(255,255,255,0.32)" />
-            <path d="M 312 162 A 50 50 0 0 0 291 157" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" />
-            <text class="dim-text" x="266" y="176" text-anchor="end">RAKE · 24.5°</text>
-            <line class="dim-line" x1="188" y1="416" x2="230" y2="416" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-            <text class="dim-text" x="180" y="419" text-anchor="end">TRAIL · 98 mm</text>
-
-            <line class="dim-ext" x1="560" y1="142" x2="880" y2="142" />
-            <line class="dim-line" x1="872" y1="144" x2="872" y2="396" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-            <rect x="826" y="256" width="92" height="28" fill="#030303" />
-            <text class="dim-text" x="872" y="268" text-anchor="middle">SEAT HT</text>
-            <text class="dim-text" x="872" y="280" text-anchor="middle">810 mm</text>
-
-            <line class="dim-ext" x1="432" y1="296" x2="432" y2="398" />
-            <line class="dim-line" x1="432" y1="298" x2="432" y2="396" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)" />
-            <rect x="378" y="338" width="108" height="16" fill="#030303" />
-            <text class="dim-text" x="432" y="349" text-anchor="middle">GC · 165 mm</text>
-
-            <!-- FRONT WHEEL + ROTOR -->
-            <g transform="translate(230, 306)">
-              <g id="frontWheelSpin">
-                <circle cx="0" cy="0" r="80" fill="none" stroke="url(#tireGrad)" stroke-width="24" />
-                <circle cx="0" cy="0" r="92" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-                <circle cx="0" cy="0" r="62" fill="none" stroke="#d4d4d4" stroke-width="3" />
-                <g stroke="#bdbdbd" stroke-width="2" opacity="0.85">
-                  <line x1="0" y1="-60" x2="0" y2="-16" /><line x1="0" y1="16" x2="0" y2="60" />
-                  <line x1="-60" y1="0" x2="-16" y2="0" /><line x1="16" y1="0" x2="60" y2="0" />
-                  <line x1="-42" y1="-42" x2="-12" y2="-12" /><line x1="12" y1="12" x2="42" y2="42" />
-                  <line x1="42" y1="-42" x2="12" y2="-12" /><line x1="-12" y1="12" x2="-42" y2="42" />
-                </g>
-                <circle cx="0" cy="0" r="44" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="8 4" opacity="0.65" />
-              </g>
-              <path d="M -28 -36 L -12 -46 L -4 -34 L -20 -24 Z" fill="#1f1f1f" stroke="#ffffff" stroke-width="1.4" />
-              <circle cx="0" cy="0" r="12" fill="#0d0d0d" stroke="#ffffff" stroke-width="1.8" />
-              <circle cx="0" cy="0" r="4" fill="#ffffff" />
-            </g>
-
-            <!-- REAR WHEEL + SPROCKET -->
-            <g transform="translate(742, 306)">
-              <g id="rearWheelSpin">
-                <circle cx="0" cy="0" r="80" fill="none" stroke="url(#tireGrad)" stroke-width="28" />
-                <circle cx="0" cy="0" r="94" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-                <circle cx="0" cy="0" r="60" fill="none" stroke="#d4d4d4" stroke-width="3.2" />
-                <g stroke="#bdbdbd" stroke-width="2.1" opacity="0.85">
-                  <line x1="0" y1="-58" x2="0" y2="-16" /><line x1="0" y1="16" x2="0" y2="58" />
-                  <line x1="-58" y1="0" x2="-16" y2="0" /><line x1="16" y1="0" x2="58" y2="0" />
-                  <line x1="-41" y1="-41" x2="-12" y2="-12" /><line x1="12" y1="12" x2="41" y2="41" />
-                  <line x1="41" y1="-41" x2="12" y2="-12" /><line x1="-12" y1="12" x2="-41" y2="41" />
-                </g>
-                <circle cx="0" cy="0" r="39" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 3.5" opacity="0.72" />
-              </g>
-              <circle cx="0" cy="0" r="14" fill="#0d0d0d" stroke="#ffffff" stroke-width="1.8" />
-              <circle cx="0" cy="0" r="4.5" fill="#ffffff" />
-            </g>
-
-            <!-- 05 MOTOR & SPROCKET -->
-            <g class="ev-part" onclick="openPartSlide('drivetrain')">
-              <line class="chain-crawl" x1="514" y1="264" x2="742" y2="270" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-dasharray="6 4" />
-              <line class="chain-crawl" x1="514" y1="304" x2="742" y2="340" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-dasharray="6 4" />
-              <circle cx="514" cy="284" r="30" fill="#141414" stroke="#ffffff" stroke-width="2" />
-              <g id="frontSprocketSpin" transform="translate(514, 284)">
-                <circle cx="0" cy="0" r="15" fill="#080808" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3" />
-                <circle cx="0" cy="0" r="6" fill="#ffffff" />
-              </g>
-              <line class="ev-label-line" x1="514" y1="314" x2="514" y2="368" />
-              <circle cx="514" cy="314" r="3" fill="#ffffff" />
-              <text x="514" y="382" text-anchor="middle">05 Motor &amp; Sprocket</text>
-            </g>
-
-            <!-- 03 SWINGARM -->
-            <g class="ev-part" onclick="openPartSlide('swingarm')">
-              <path d="M 548 274 L 742 296 L 742 318 L 548 298 Z" fill="#181818" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" />
-              <path d="M 588 284 L 694 296 L 694 307 L 588 295 Z" fill="#050505" stroke="rgba(255,255,255,0.48)" stroke-width="1" />
-              <circle cx="548" cy="285" r="9.5" fill="#080808" stroke="#ffffff" stroke-width="2" />
-              <circle cx="548" cy="285" r="3.5" fill="#ffffff" />
-              <line class="ev-label-line" x1="654" y1="302" x2="674" y2="368" />
-              <circle cx="654" cy="302" r="3" fill="#ffffff" />
-              <text x="674" y="382" text-anchor="middle">03 Swingarm</text>
-            </g>
-
-            <!-- 01 CHASSIS & STRUCTURAL BATTERY -->
-            <g class="ev-part" onclick="openPartSlide('chassis')">
-              <path d="M 320 136 L 494 142 L 552 246 L 462 294 L 352 252 Z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" />
-              <line x1="320" y1="136" x2="462" y2="294" stroke="#d4d4d4" stroke-width="2.2" />
-              <line x1="494" y1="142" x2="352" y2="252" stroke="#d4d4d4" stroke-width="2.2" />
-              <path d="M 494 142 L 668 134 L 724 156 L 552 216" fill="none" stroke="#e5e5e5" stroke-width="3" stroke-linejoin="round" />
-              <rect x="360" y="198" width="146" height="96" rx="8" fill="#0d0d0d" stroke="#ffffff" stroke-width="1.8" />
-              <line x1="376" y1="222" x2="490" y2="222" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-              <line x1="376" y1="246" x2="490" y2="246" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-              <line x1="376" y1="270" x2="490" y2="270" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-              <line class="ev-label-line" x1="418" y1="138" x2="418" y2="56" />
-              <circle cx="418" cy="138" r="3" fill="#ffffff" />
-              <text x="418" y="44" text-anchor="middle">01 Chassis &amp; EV Frame</text>
-            </g>
-
-            <!-- 02 SUSPENSION -->
-            <g class="ev-part" onclick="openPartSlide('suspension')">
-              <line x1="312" y1="126" x2="230" y2="306" stroke="url(#forkGrad)" stroke-width="13" stroke-linecap="round" />
-              <line x1="274" y1="210" x2="230" y2="306" stroke="#111111" stroke-width="7" stroke-linecap="round" />
-              <line x1="274" y1="210" x2="230" y2="306" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
-              <line x1="522" y1="166" x2="606" y2="266" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
-              <polyline points="534,180 550,173 542,190 558,183 550,200 566,193 558,210 574,203" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <line class="ev-label-line" x1="556" y1="192" x2="588" y2="66" />
-              <circle cx="556" cy="192" r="3" fill="#ffffff" />
-              <text x="588" y="54" text-anchor="middle">02 Suspension</text>
-            </g>
-
-            <!-- 04 TRIPLE CLAMP & HANDLEBARS -->
-            <g class="ev-part" onclick="openPartSlide('triple-clamp')">
-              <rect x="294" y="106" width="52" height="11" rx="2.5" transform="rotate(24 320 111)" fill="#ffffff" />
-              <rect x="275" y="152" width="52" height="12" rx="2.5" transform="rotate(24 301 158)" fill="#ffffff" />
-              <line x1="324" y1="112" x2="306" y2="160" stroke="#ffffff" stroke-width="5.5" />
-              <path d="M 326 108 L 314 84 L 288 78" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-              <line x1="278" y1="76" x2="296" y2="80" stroke="#d4d4d4" stroke-width="6.5" stroke-linecap="round" />
-              <line x1="318" y1="84" x2="310" y2="62" stroke="rgba(255,255,255,0.6)" stroke-width="1.6" />
-              <ellipse cx="308" cy="58" rx="10" ry="5" transform="rotate(-14 308 58)" fill="#141414" stroke="#ffffff" stroke-width="1.4" />
-              <line class="ev-label-line" x1="296" y1="114" x2="205" y2="56" />
-              <circle cx="296" cy="114" r="3" fill="#ffffff" />
-              <text x="195" y="44" text-anchor="middle">04 Triple Clamp &amp; Bars</text>
-            </g>
-
-            <!-- 06 PLASTICS & BODYWORK (Smooth Naked Silhouette) -->
-            <g class="ev-part" onclick="openPartSlide('plastics')">
-              <path d="M 288 116 C 296 106, 312 104, 318 118 L 318 136 C 304 139, 293 136, 288 128 Z" fill="#181818" stroke="#ffffff" stroke-width="1.8" />
-              <path d="M 326 120 C 378 82, 464 84, 514 124 L 498 148 C 440 144, 392 142, 348 138 Z" fill="url(#bodyGrad)" stroke="#ffffff" stroke-width="2" />
-              <path d="M 514 126 C 556 126, 594 128, 622 134 L 620 144 C 584 146, 548 145, 518 144 Z" fill="#262626" stroke="#d4d4d4" stroke-width="1.4" />
-              <path d="M 622 132 C 674 118, 722 112, 756 120 L 762 138 C 718 148, 668 152, 622 150 Z" fill="#181818" stroke="#ffffff" stroke-width="2" />
-              <line class="ev-label-line" x1="712" y1="118" x2="788" y2="56" />
-              <circle cx="712" cy="118" r="3" fill="#ffffff" />
-              <text x="796" y="44" text-anchor="middle">06 Plastics</text>
-            </g>
-          </svg>
+          <canvas id="bikeSketchCanvas" class="bike-canvas" aria-label="Dimensioned automotive studio sketch of a naked sports EV motorcycle"></canvas>
         </div>
 
-        <div class="pills" id="partPills">
+        <div class="hotspot-bar" id="partPills">
           <button type="button" class="pill active" data-part="chassis">01 Chassis &amp; EV Frame</button>
           <button type="button" class="pill" data-part="suspension">02 Suspension</button>
           <button type="button" class="pill" data-part="swingarm">03 Swingarm</button>
@@ -691,15 +491,15 @@
       </div>
     </section>
 
-    <!-- SLIDE 03: SELECTED PART CAD DETAIL -->
+    <!-- SLIDE 03: SELECTED ASSEMBLY DETAIL -->
     <section class="portfolio-slide" id="slide-3">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Slide 03 · Part CAD &amp; Design Details</div>
-            <h2 class="section-title" id="partSlideHeading">Part CAD Showcase</h2>
+            <div class="eyebrow">Slide 03 · Subsystem Engineering</div>
+            <h2 class="section-title" id="partSlideHeading">Assembly Showcase</h2>
           </div>
-          <a class="btn" href="#slide-2">↑ Back to Bike Schematic</a>
+          <a class="btn" href="#slide-2">↑ Back to Elevation</a>
         </div>
 
         <div class="pills" id="slide3PartTabs" style="margin-top: 0; margin-bottom: 18px;">
@@ -714,7 +514,7 @@
         <div class="slide-panel">
           <div class="panel-header">
             <div>
-              <div class="eyebrow">SELECTED ASSEMBLY · CAD DATA</div>
+              <div class="eyebrow">SELECTED ASSEMBLY · HARDWARE &amp; SPECS</div>
               <h3 id="partTitle" style="font-size: 1.45rem;"></h3>
               <p class="section-desc" id="partSummary" style="margin-top: 6px;"></p>
             </div>
@@ -727,7 +527,7 @@
               <div class="spec-box-val" id="partSpecArch"></div>
             </div>
             <div class="spec-box">
-              <div class="spec-box-label">CAD, GD&amp;T &amp; Manufacturing</div>
+              <div class="spec-box-label">NPD, GD&amp;T &amp; Manufacturing</div>
               <div class="spec-box-val" id="partSpecMfg"></div>
             </div>
             <div class="spec-box">
@@ -750,7 +550,7 @@
             <h2 class="section-title">Jigs, Fixtures, BOM/MBOM &amp; Reports</h2>
           </div>
           <p class="section-desc">
-            Shop-floor welding and tube-bending fixtures, verification jigs, EBOM/MBOM &amp; ECR/ECN reports, and DFMA/DFE/DFMEA documentation.
+            Welding and tube-bending jigs, verification fixtures, EBOM/MBOM &amp; ECN/ECR change reports, and DFMA/DFE/DFMEA documentation.
           </p>
         </div>
 
@@ -791,16 +591,16 @@
       </div>
     </section>
 
-    <!-- SLIDE 05: VIRTUAL VALIDATION & FEA FOR EVERY CAD COMPONENT -->
+    <!-- SLIDE 05: VIRTUAL VALIDATION & FEA FOR EVERY COMPONENT -->
     <section class="portfolio-slide" id="slide-5">
       <div class="container">
         <div class="section-head">
           <div>
             <div class="eyebrow">Slide 05 · Virtual Validation &amp; Simulation</div>
-            <h2 class="section-title">FEA Validation Across Every CAD Part</h2>
+            <h2 class="section-title">FEA Validation Across Every Assembly</h2>
           </div>
           <p class="section-desc">
-            Static structural, modal, harmonic, and transient FEA verification mapped directly to each CAD component in the portfolio.
+            Static structural, modal, harmonic, and transient FEA verification mapped directly to each subsystem in the portfolio.
           </p>
         </div>
 
@@ -867,7 +667,7 @@
   </main>
 
   <footer>
-    © 2026 Harsha K V · Mechanical Design &amp; EV Hardware Portfolio · Bengaluru, India
+    © 2026 Harsha K V · Automotive Product Development Engineer · Bengaluru, India
   </footer>
 
   <script>
@@ -890,32 +690,473 @@
       profileImg.src = URL.createObjectURL(file);
     });
 
-    // Subtle wheel & sprocket rotation with pause/play toggle
-    (function animateBike() {
-      const stage = document.getElementById("bikeStage");
-      const btn = document.getElementById("toggleMotionBtn");
-      const frontSpin = document.getElementById("frontWheelSpin");
-      const rearSpin = document.getElementById("rearWheelSpin");
-      const sprocketSpin = document.getElementById("frontSprocketSpin");
-      let angle = 0;
-      let paused = false;
+    // High-Craft Automotive Studio Sketch Renderer (Canvas) with Full Dimensions
+    (function initBikeSketch() {
+      const canvas = document.getElementById("bikeSketchCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("hoverReadout");
+      const toggleBtn = document.getElementById("toggleSketchMotion");
 
-      btn.addEventListener("click", () => {
+      let paused = false;
+      let wheelAngle = 0;
+      let hoveredPart = null;
+      let activePart = "chassis";
+      const hitboxes = [];
+
+      toggleBtn.addEventListener("click", () => {
         paused = !paused;
-        stage.classList.toggle("paused", paused);
-        btn.textContent = paused ? "Resume Spin" : "Pause Spin";
+        toggleBtn.textContent = paused ? "Resume Motion" : "Pause Motion";
       });
 
-      function step() {
-        if (!paused) {
-          angle = (angle + 0.85) % 360;
-          if (frontSpin) frontSpin.setAttribute("transform", `rotate(${angle.toFixed(2)})`);
-          if (rearSpin) rearSpin.setAttribute("transform", `rotate(${angle.toFixed(2)})`);
-          if (sprocketSpin) sprocketSpin.setAttribute("transform", `translate(514, 284) rotate(${(angle * 2.1).toFixed(2)})`);
-        }
-        requestAnimationFrame(step);
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      requestAnimationFrame(step);
+      resize();
+      window.addEventListener("resize", resize);
+
+      function drawWheel(x, y, r, isRear, angle, highlight) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        const tireGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.45, 0, 0, r * 1.05);
+        tireGrad.addColorStop(0, "#343434");
+        tireGrad.addColorStop(0.68, "#101010");
+        tireGrad.addColorStop(1, "#050505");
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.lineWidth = isRear ? 26 : 22;
+        ctx.strokeStyle = tireGrad;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r + (isRear ? 13 : 11), 0, Math.PI * 2);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.stroke();
+
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r - (isRear ? 15 : 13), 0, Math.PI * 2);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = highlight ? "#ffffff" : "#d8d8d8";
+        ctx.stroke();
+
+        for (let i = 0; i < 5; i++) {
+          const a = (i * Math.PI * 2) / 5;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(14, 0);
+          ctx.lineTo(r - 22, -6);
+          ctx.moveTo(14, 0);
+          ctx.lineTo(r - 22, 6);
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = "rgba(235,235,235,0.82)";
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.54, 0, Math.PI * 2);
+        ctx.setLineDash([7, 5]);
+        ctx.lineWidth = isRear ? 4 : 2.5;
+        ctx.strokeStyle = "rgba(255,255,255,0.72)";
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.restore();
+
+        if (!isRear) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(-0.65);
+          ctx.fillStyle = "#1c1c1c";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(r * 0.42, -11, 24, 22, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, 11, 0, Math.PI * 2);
+        ctx.fillStyle = "#0a0a0a";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      }
+
+      function drawDimArrow(x1, y1, x2, y2) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const head = 6;
+        for (const [px, py, dir] of [[x1, y1, 1], [x2, y2, -1]]) {
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + Math.cos(ang + dir * 2.6) * head, py + Math.sin(ang + dir * 2.6) * head);
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + Math.cos(ang - dir * 2.6) * head, py + Math.sin(ang - dir * 2.6) * head);
+          ctx.stroke();
+        }
+      }
+
+      function drawDimLabel(text, x, y, w = 112, h = 16) {
+        ctx.save();
+        ctx.fillStyle = "#030303";
+        ctx.fillRect(x - w / 2, y - h / 2, w, h);
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.font = '500 9.2px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+
+      function drawCallout(px, py, lx, ly, label, key) {
+        const active = hoveredPart === key || activePart === key;
+        ctx.save();
+        ctx.strokeStyle = active ? "#ffffff" : "rgba(255,255,255,0.45)";
+        ctx.lineWidth = active ? 1.3 : 0.9;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+
+        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillStyle = active ? "#ffffff" : "rgba(255,255,255,0.85)";
+        ctx.fillText(label, lx, ly - 7);
+        ctx.restore();
+      }
+
+      function render() {
+        const w = canvas.getBoundingClientRect().width;
+        const h = canvas.getBoundingClientRect().height;
+        ctx.clearRect(0, 0, w, h);
+
+        const scale = Math.min(w / 1000, h / 490);
+        const ox = (w - 1000 * scale) * 0.5;
+        const oy = (h - 490 * scale) * 0.5;
+
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.scale(scale, scale);
+
+        hitboxes.length = 0;
+
+        // Ground datum & floor reflection
+        const floorGrad = ctx.createLinearGradient(0, 392, 0, 428);
+        floorGrad.addColorStop(0, "rgba(255,255,255,0.16)");
+        floorGrad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(100, 394, 800, 30);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.48)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(75, 394);
+        ctx.lineTo(925, 394);
+        ctx.stroke();
+
+        // Full Automotive Engineering Dimensions
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.34)";
+        ctx.lineWidth = 0.9;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        // Overall length extensions (front tire edge 141 to rear tire edge 833)
+        ctx.moveTo(141, 306); ctx.lineTo(141, 470);
+        ctx.moveTo(833, 306); ctx.lineTo(833, 470);
+        // Wheelbase extensions
+        ctx.moveTo(230, 306); ctx.lineTo(230, 444);
+        ctx.moveTo(742, 306); ctx.lineTo(742, 444);
+        // Rake & Trail extensions
+        ctx.moveTo(314, 114); ctx.lineTo(314, 394);
+        ctx.moveTo(328, 86);  ctx.lineTo(186, 394);
+        // Seat height extension
+        ctx.moveTo(570, 134); ctx.lineTo(886, 134);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawDimArrow(143, 464, 831, 464);
+        drawDimArrow(232, 434, 740, 434);
+        drawDimArrow(188, 412, 230, 412);
+        drawDimArrow(876, 136, 876, 392);
+        drawDimArrow(432, 294, 432, 392);
+
+        drawDimLabel("OVERALL LENGTH 2020 mm", 487, 464, 152, 16);
+        drawDimLabel("WHEELBASE 1385 mm", 486, 434, 126, 16);
+        drawDimLabel("TRAIL 98 mm", 142, 412, 82, 15);
+        drawDimLabel("GC 165 mm", 432, 348, 76, 15);
+        drawDimLabel("SEAT 810 mm", 876, 268, 86, 16);
+
+        ctx.fillStyle = "rgba(255,255,255,0.78)";
+        ctx.font = '500 9.2px "JetBrains Mono", monospace';
+        ctx.textAlign = "right";
+        ctx.fillText("RAKE 24.5°", 272, 182);
+        ctx.restore();
+
+        // Wheels
+        drawWheel(230, 306, 78, false, wheelAngle, hoveredPart === "suspension");
+        drawWheel(742, 306, 78, true, wheelAngle, hoveredPart === "swingarm");
+
+        // 05 DRIVETRAIN
+        ctx.save();
+        ctx.strokeStyle = hoveredPart === "drivetrain" ? "#ffffff" : "rgba(255,255,255,0.78)";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([7, 5]);
+        ctx.lineDashOffset = -wheelAngle * 18;
+        ctx.beginPath();
+        ctx.moveTo(514, 263); ctx.lineTo(742, 274);
+        ctx.moveTo(514, 305); ctx.lineTo(742, 336);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const motorGrad = ctx.createRadialGradient(508, 278, 6, 514, 284, 34);
+        motorGrad.addColorStop(0, "#3a3a3a");
+        motorGrad.addColorStop(1, "#0b0b0b");
+        ctx.beginPath();
+        ctx.arc(514, 284, 31, 0, Math.PI * 2);
+        ctx.fillStyle = motorGrad;
+        ctx.fill();
+        ctx.lineWidth = hoveredPart === "drivetrain" ? 2.8 : 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(514, 284, 14, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "drivetrain", x: 476, y: 248, w: 78, h: 72, label: "05 Motor & Sprocket" });
+
+        // 03 SWINGARM
+        ctx.save();
+        const armGrad = ctx.createLinearGradient(548, 272, 742, 316);
+        armGrad.addColorStop(0, "#2b2b2b");
+        armGrad.addColorStop(0.55, "#141414");
+        armGrad.addColorStop(1, "#090909");
+        ctx.beginPath();
+        ctx.moveTo(548, 272);
+        ctx.quadraticCurveTo(648, 283, 742, 297);
+        ctx.lineTo(742, 317);
+        ctx.quadraticCurveTo(644, 308, 548, 299);
+        ctx.closePath();
+        ctx.fillStyle = armGrad;
+        ctx.fill();
+        ctx.lineWidth = hoveredPart === "swingarm" ? 3 : 2.2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "swingarm", x: 548, y: 270, w: 196, h: 50, label: "03 Swingarm" });
+
+        // 01 CHASSIS
+        ctx.save();
+        const battGrad = ctx.createLinearGradient(360, 198, 506, 292);
+        battGrad.addColorStop(0, "#262626");
+        battGrad.addColorStop(1, "#090909");
+        ctx.beginPath();
+        ctx.roundRect(360, 198, 146, 94, 10);
+        ctx.fillStyle = battGrad;
+        ctx.fill();
+        ctx.strokeStyle = hoveredPart === "chassis" ? "#ffffff" : "rgba(255,255,255,0.75)";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = hoveredPart === "chassis" ? 5.2 : 4.2;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(322, 138);
+        ctx.lineTo(494, 144);
+        ctx.lineTo(552, 246);
+        ctx.lineTo(462, 294);
+        ctx.lineTo(354, 250);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "rgba(255,255,255,0.75)";
+        ctx.beginPath();
+        ctx.moveTo(322, 138); ctx.lineTo(462, 294);
+        ctx.moveTo(494, 144); ctx.lineTo(354, 250);
+        ctx.moveTo(494, 144); ctx.lineTo(668, 136); ctx.lineTo(724, 156); ctx.lineTo(552, 216);
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "chassis", x: 322, y: 134, w: 235, h: 162, label: "01 Chassis & EV Frame" });
+
+        // 02 SUSPENSION
+        ctx.save();
+        const forkGrad = ctx.createLinearGradient(312, 126, 230, 306);
+        forkGrad.addColorStop(0, "#ffffff");
+        forkGrad.addColorStop(0.5, "#8f8f8f");
+        forkGrad.addColorStop(1, "#3b3b3b");
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(314, 124); ctx.lineTo(230, 306);
+        ctx.lineWidth = hoveredPart === "suspension" ? 15 : 13;
+        ctx.strokeStyle = forkGrad;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(524, 166); ctx.lineTo(608, 266);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "suspension", x: 222, y: 124, w: 105, h: 190, label: "02 Suspension" });
+
+        // 04 TRIPLE CLAMP & HANDLEBARS
+        ctx.save();
+        ctx.fillStyle = "#ffffff";
+        ctx.save();
+        ctx.translate(322, 114); ctx.rotate(0.42);
+        ctx.beginPath(); ctx.roundRect(-28, -6, 56, 12, 3); ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(302, 162); ctx.rotate(0.42);
+        ctx.beginPath(); ctx.roundRect(-28, -6.5, 56, 13, 3); ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3.8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(326, 108); ctx.lineTo(312, 82); ctx.lineTo(276, 76);
+        ctx.stroke();
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(316, 82); ctx.lineTo(306, 58);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(304, 54, 11, 5, -0.25, 0, Math.PI * 2);
+        ctx.fillStyle = "#161616";
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "triple-clamp", x: 268, y: 46, w: 84, h: 136, label: "04 Triple Clamp & Bars" });
+
+        // 06 PLASTICS
+        ctx.save();
+        const tankGrad = ctx.createLinearGradient(320, 86, 520, 152);
+        tankGrad.addColorStop(0, "#464646");
+        tankGrad.addColorStop(0.55, "#191919");
+        tankGrad.addColorStop(1, "#070707");
+
+        ctx.beginPath();
+        ctx.moveTo(286, 118);
+        ctx.quadraticCurveTo(302, 102, 320, 116);
+        ctx.lineTo(318, 138);
+        ctx.quadraticCurveTo(298, 142, 286, 130);
+        ctx.closePath();
+        ctx.fillStyle = "#191919";
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(326, 122);
+        ctx.bezierCurveTo(376, 74, 466, 78, 518, 124);
+        ctx.lineTo(498, 150);
+        ctx.quadraticCurveTo(418, 144, 346, 140);
+        ctx.closePath();
+        ctx.fillStyle = tankGrad;
+        ctx.fill();
+        ctx.lineWidth = hoveredPart === "plastics" ? 2.8 : 2.1;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(518, 126);
+        ctx.quadraticCurveTo(574, 126, 622, 132);
+        ctx.lineTo(620, 145);
+        ctx.lineTo(518, 145);
+        ctx.closePath();
+        ctx.fillStyle = "#292929";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(622, 132);
+        ctx.bezierCurveTo(678, 114, 728, 110, 762, 122);
+        ctx.lineTo(754, 142);
+        ctx.quadraticCurveTo(690, 154, 622, 150);
+        ctx.closePath();
+        ctx.fillStyle = tankGrad;
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = hoveredPart === "plastics" ? 2.8 : 2.1;
+        ctx.stroke();
+        ctx.restore();
+        hitboxes.push({ key: "plastics", x: 325, y: 76, w: 445, h: 78, label: "06 Plastics" });
+
+        // Clean callouts
+        drawCallout(420, 138, 420, 56, "01 Chassis & EV Frame", "chassis");
+        drawCallout(565, 212, 595, 68, "02 Suspension", "suspension");
+        drawCallout(654, 294, 680, 366, "03 Swingarm", "swingarm");
+        drawCallout(302, 114, 204, 56, "04 Triple Clamp & Bars", "triple-clamp");
+        drawCallout(514, 315, 514, 366, "05 Motor & Sprocket", "drivetrain");
+        drawCallout(714, 122, 800, 56, "06 Plastics", "plastics");
+
+        ctx.restore();
+
+        if (!paused) {
+          wheelAngle = (wheelAngle + 0.012) % (Math.PI * 2);
+        }
+        requestAnimationFrame(render);
+      }
+
+      function toSketchCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const scale = Math.min(w / 1000, h / 490);
+        const ox = (w - 1000 * scale) * 0.5;
+        const oy = (h - 490 * scale) * 0.5;
+        return {
+          x: (clientX - rect.left - ox) / scale,
+          y: (clientY - rect.top - oy) / scale
+        };
+      }
+
+      canvas.addEventListener("mousemove", (e) => {
+        const pt = toSketchCoords(e.clientX, e.clientY);
+        const hit = hitboxes.find((b) => pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h);
+        hoveredPart = hit ? hit.key : null;
+        readout.textContent = hit
+          ? `CLICK TO OPEN · ${hit.label.toUpperCase()}`
+          : "LENGTH 2020 mm · WB 1385 mm · RAKE 24.5° · TRAIL 98 mm · SEAT 810 mm · GC 165 mm";
+      });
+
+      canvas.addEventListener("click", (e) => {
+        const pt = toSketchCoords(e.clientX, e.clientY);
+        const hit = hitboxes.find((b) => pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h);
+        if (hit) openPartSlide(hit.key);
+      });
+
+      requestAnimationFrame(render);
     })();
 
     function buildGallery(container, images, fallbackTitle) {
@@ -946,10 +1187,10 @@
       });
     }
 
-    const CAD_PARTS = {
+    const SUBSYSTEMS = {
       chassis: {
         title: "Chassis & EV Structural Frame",
-        summary: "Trellis, double-cradle, and EV battery-integrated frame designs engineered for stiffness, packaging, and repeatable fabrication.",
+        summary: "Trellis, double-cradle, and EV battery-integrated frame architectures engineered for stiffness, packaging, and repeatable fabrication.",
         arch: "Load-bearing tubular/structural frame with integrated battery pack mounting and steering head-tube alignment.",
         mfg: "SolidWorks & CATIA assemblies, ASME Y14.5 GD&T datums, ISO standards, DFMA & DFE checked.",
         fea: "Validated under static torsion, braking/bump load cases, and modal natural frequency checks.",
@@ -1144,11 +1385,11 @@
 
     let currentPart = "chassis";
     function renderPartSlide(partKey, scrollToSlide = false) {
-      const item = CAD_PARTS[partKey];
+      const item = SUBSYSTEMS[partKey];
       if (!item) return;
       currentPart = partKey;
 
-      document.getElementById("partSlideHeading").textContent = `${item.title} · CAD Slide`;
+      document.getElementById("partSlideHeading").textContent = `${item.title} · Assembly`;
       document.getElementById("partTitle").textContent = item.title;
       document.getElementById("partSummary").textContent = item.summary;
       document.getElementById("partSpecArch").textContent = item.arch;
