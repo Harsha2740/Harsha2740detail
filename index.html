@@ -192,6 +192,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 20%;
       filter: grayscale(100%) contrast(1.1);
       display: none;
     }
@@ -309,8 +310,8 @@
     }
     .spec-box-val { font-size: 0.88rem; color: #f5f5f5; }
 
-    /* Responsive Hardware Gallery Grid */
-    .gallery-grid { display: grid; gap: 12px; }
+    /* Responsive Hardware Gallery Grid — Aspect-Aware Fitting */
+    .gallery-grid { display: grid; gap: 12px; align-items: start; }
     .gallery-grid[data-count="1"] { grid-template-columns: minmax(0, 740px); justify-content: center; }
     .gallery-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -334,18 +335,33 @@
 
     .gallery-tile {
       position: relative;
-      aspect-ratio: 16 / 10;
+      min-height: 220px;
+      max-height: 460px;
       border: 1px solid var(--border-subtle);
-      background: #0b0b0b;
+      background: #0a0a0a;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
     }
-    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .gallery-tile.is-portrait { max-height: 520px; }
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      object-position: center;
+      padding: 6px;
+      display: none;
+    }
+    .gallery-tile.is-portrait img { max-height: 520px; }
     .gallery-tile.has-img img { display: block; }
     .gallery-tile.has-img .tile-sheet { display: none; }
 
     .tile-sheet {
       width: 100%;
-      height: 100%;
+      min-height: 220px;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -375,6 +391,45 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    /* Lightbox Modal for full-size CAD/photo inspection */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #070707;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #0a0a0a;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
     }
 
     /* Contact Section */
@@ -422,7 +477,6 @@
         <a href="#slide-2">02 EV Bike</a>
         <a href="#slide-3">03 Assembly</a>
         <a href="#slide-4">04 Mfg &amp; BOM</a>
-        <a href="#slide-5">05 FEA Validation</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
@@ -641,58 +695,6 @@
       </div>
     </section>
 
-    <!-- SLIDE 05: FEA -->
-    <section class="portfolio-slide" id="slide-5">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Slide 05 · Virtual Validation &amp; Simulation</div>
-            <h2 class="section-title">FEA Validation Across Every Assembly</h2>
-          </div>
-          <p class="section-desc">
-            Static structural, modal, harmonic, and transient FEA verification mapped directly to each subsystem in the portfolio.
-          </p>
-        </div>
-
-        <div class="pills" id="feaPills" style="margin-top: 0; margin-bottom: 18px;">
-          <button type="button" class="pill active" data-fea="chassis">Chassis FEA</button>
-          <button type="button" class="pill" data-fea="suspension">Suspension FEA</button>
-          <button type="button" class="pill" data-fea="swingarm">Swingarm FEA</button>
-          <button type="button" class="pill" data-fea="triple-clamp">Triple Clamp FEA</button>
-          <button type="button" class="pill" data-fea="drivetrain">Drivetrain FEA</button>
-          <button type="button" class="pill" data-fea="plastics">Plastics FEA</button>
-        </div>
-
-        <div class="slide-panel">
-          <div class="panel-header">
-            <div>
-              <div class="eyebrow">VIRTUAL VALIDATION · FEA SIGN-OFF</div>
-              <h3 id="feaTitle" style="font-size: 1.4rem;"></h3>
-              <p class="section-desc" id="feaSummary" style="margin-top: 6px;"></p>
-            </div>
-            <div class="mono" id="feaCount" style="font-size: 12px; color: var(--text-secondary);"></div>
-          </div>
-
-          <div class="compact-specs">
-            <div class="spec-box">
-              <div class="spec-box-label">Load Cases &amp; Boundary Conditions</div>
-              <div class="spec-box-val" id="feaSpecLoads"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">Solver &amp; Meshing Stack</div>
-              <div class="spec-box-val" id="feaSpecTools"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-box-label">Validation Criteria</div>
-              <div class="spec-box-val" id="feaSpecCriteria"></div>
-            </div>
-          </div>
-
-          <div class="gallery-grid" id="feaGallery" data-count="0"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section id="contact" style="padding: 56px 0;">
       <div class="container">
@@ -715,6 +717,16 @@
       </div>
     </section>
   </main>
+
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="btn" id="lightboxClose">Close [ESC]</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     © 2026 Harsha K V · Automotive Product Development Engineer · Bengaluru, India
@@ -740,7 +752,16 @@
       profileImg.src = URL.createObjectURL(file);
     });
 
-    // Portfolio data
+    // Lightbox controls
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightbox = () => lightboxModal.classList.remove("open");
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeLightbox(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    // Portfolio data (chassis and bom kept untouched; Slide 4 trimmed to 1 jig, 1 fixture, 1 report)
     const SUBSYSTEMS = {
       chassis: {
         title: "Chassis & EV Structural Frame",
@@ -822,11 +843,7 @@
         std: "3-2-1 datum locating scheme, thermal distortion control, and ISO/ASME Y14.5 inspection.",
         out: "Accurate, repeatable sub-assemblies with faster cycle times and fewer rework loops.",
         images: [
-          { src: "./images/jig-1.jpg", label: "Jig Sheet 01", tag: "3-2-1" },
-          { src: "./images/jig-2.jpg", label: "Jig Sheet 02", tag: "LRA" },
-          { src: "./images/jig-3.jpg", label: "Jig Sheet 03", tag: "CLAMP" },
-          { src: "./images/jig-4.jpg", label: "Jig Sheet 04", tag: "WELD" },
-          { src: "./images/jig-5.jpg", label: "Jig Sheet 05", tag: "DATUM" }
+          { src: "./images/jig-1.jpg", label: "Jig Sheet 01", tag: "3-2-1" }
         ]
       },
       fixtures: {
@@ -836,9 +853,7 @@
         std: "ASME Y14.5 datum alignment, tolerance stack-up verification, and repeatable inspection.",
         out: "Fast go/no-go and datum checks between prototype builds and supplier deliveries.",
         images: [
-          { src: "./images/fixture-1.jpg", label: "Fixture 01", tag: "GAUGE" },
-          { src: "./images/fixture-2.jpg", label: "Fixture 02", tag: "PIN" },
-          { src: "./images/fixture-3.jpg", label: "Fixture 03", tag: "CHECK" }
+          { src: "./images/fixture-1.jpg", label: "Fixture 01", tag: "GAUGE" }
         ]
       },
       bom: {
@@ -859,80 +874,7 @@
         std: "Risk severity/occurrence/detection tracking and manufacturability trade-off records.",
         out: "Clear technical sign-off packages for design freeze and production readiness.",
         images: [
-          { src: "./images/report-1.jpg", label: "Report 01", tag: "DFMA" },
-          { src: "./images/report-2.jpg", label: "Report 02", tag: "DFE" },
-          { src: "./images/report-3.jpg", label: "Report 03", tag: "DFMEA" }
-        ]
-      }
-    };
-
-    const FEA_DATA = {
-      chassis: {
-        title: "Chassis & Frame — FEA Validation",
-        summary: "Static structural stiffness, peak road/braking load stress, and modal vibration analysis across chassis configurations.",
-        loads: "Torsional stiffness, frontal impact/braking, rear bump/rebound, and powertrain load paths.",
-        tools: "ANSA / HyperMesh meshing + ANSYS structural & modal solvers.",
-        criteria: "Factor of safety against yield, stiffness targets, and separation from excitation modes.",
-        images: [
-          { src: "./images/fea-chassis-1.jpg", label: "Torsion FEA", tag: "ANSYS" },
-          { src: "./images/fea-chassis-2.jpg", label: "Bump FEA", tag: "ANSA" },
-          { src: "./images/fea-chassis-3.jpg", label: "Modal FEA", tag: "HZ" }
-        ]
-      },
-      suspension: {
-        title: "Suspension & Linkage — FEA Validation",
-        summary: "Structural stress and load-transfer simulation on suspension brackets and linkage elements across travel extremes.",
-        loads: "Peak shock/damper reaction forces, linkage articulation angles, and dynamic road inputs.",
-        tools: "ANSA / HyperMesh + ANSYS structural & dynamic load-case evaluation.",
-        criteria: "Yield/fatigue safety margins and low bracket deflection under peak travel loads.",
-        images: [
-          { src: "./images/fea-suspension-1.jpg", label: "Fork Load", tag: "DIVE" },
-          { src: "./images/fea-suspension-2.jpg", label: "Link Stress", tag: "SQUAT" }
-        ]
-      },
-      swingarm: {
-        title: "Swingarm — Static & Structural FEA",
-        summary: "Static structural and stiffness FEA on CNC and tubular swingarms under rear axle and suspension loads.",
-        loads: "Vertical axle bump, braking/acceleration torque reaction, and lateral cornering loads.",
-        tools: "ANSA / HyperMesh + ANSYS static structural & stiffness simulation.",
-        criteria: "Controlled arm deflection, stress limits around pivot/axle zones, and low unsprung weight.",
-        images: [
-          { src: "./images/fea-swingarm-1.jpg", label: "Lateral FEA", tag: "FOS" },
-          { src: "./images/fea-swingarm-2.jpg", label: "Axle FEA", tag: "SHEAR" },
-          { src: "./images/fea-swingarm-3.jpg", label: "Fatigue FEA", tag: "LIFE" }
-        ]
-      },
-      "triple-clamp": {
-        title: "Triple Clamp & Handlebars — FEA Validation",
-        summary: "FEA validation of upper and lower triple clamps for clamping stress, fork bore integrity, and steering loads.",
-        loads: "Pinch-bolt preload, steering/braking bending moments, and front-end impact loads.",
-        tools: "ANSA / HyperMesh + ANSYS nonlinear/linear structural checks.",
-        criteria: "Uniform bore clamping without over-stressing pinch slots or steering stem interfaces.",
-        images: [
-          { src: "./images/fea-clamp-1.jpg", label: "Pinch FEA", tag: "PRELOAD" },
-          { src: "./images/fea-clamp-2.jpg", label: "Stem FEA", tag: "BEND" }
-        ]
-      },
-      drivetrain: {
-        title: "Motor Mounts & Drivetrain — FEA Validation",
-        summary: "Structural, modal, and harmonic response checks on motor mounts and drivetrain load interfaces.",
-        loads: "Peak motor torque reaction, mount bracket loads, and operating frequency excitation.",
-        tools: "ANSA / HyperMesh + ANSYS structural, modal & harmonic simulation.",
-        criteria: "Low deflection for chain/belt alignment and avoidance of resonance bands.",
-        images: [
-          { src: "./images/fea-drivetrain-1.jpg", label: "Torque FEA", tag: "NM" },
-          { src: "./images/fea-drivetrain-2.jpg", label: "Harmonic FEA", tag: "SWEEP" }
-        ]
-      },
-      plastics: {
-        title: "Plastics & Covers — FEA Validation",
-        summary: "Structural and vibration/deflection checks on body panels, brackets, and mounting bosses.",
-        loads: "Fastener/boss loads, wind/aerodynamic pressure, and chassis vibration inputs.",
-        tools: "ANSYS structural/modal checks paired with DFMA/DFE/DFMEA review.",
-        criteria: "No boss cracking or excessive panel flutter within operating speed/load envelopes.",
-        images: [
-          { src: "./images/fea-plastics-1.jpg", label: "Boss FEA", tag: "CLIP" },
-          { src: "./images/fea-plastics-2.jpg", label: "Aero FEA", tag: "DRAG" }
+          { src: "./images/report-1.jpg", label: "Report 01", tag: "DFMA" }
         ]
       }
     };
@@ -951,6 +893,16 @@
       `;
     }
 
+    function fitTileToImage(tile, img) {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const ratio = img.naturalWidth / img.naturalHeight;
+      tile.classList.remove("is-portrait", "is-landscape");
+      if (ratio < 0.9) tile.classList.add("is-portrait");
+      else tile.classList.add("is-landscape");
+      tile.style.aspectRatio = String(Math.min(Math.max(ratio, 0.8), 1.85));
+      tile.classList.add("has-img");
+    }
+
     function buildGallery(container, images, fallbackTitle) {
       container.setAttribute("data-count", String(images.length));
       container.innerHTML = "";
@@ -961,8 +913,19 @@
         const img = document.createElement("img");
         img.src = imgObj.src;
         img.alt = imgObj.label || `${fallbackTitle} ${idx + 1}`;
-        img.onload = () => tile.classList.add("has-img");
-        img.onerror = () => tile.classList.remove("has-img");
+        img.onload = () => fitTileToImage(tile, img);
+        img.onerror = () => {
+          tile.classList.remove("has-img", "is-portrait", "is-landscape");
+          tile.style.aspectRatio = "16 / 10";
+        };
+
+        tile.addEventListener("click", () => {
+          if (!tile.classList.contains("has-img")) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCaption.textContent = `${img.alt} — ${imgObj.src}`;
+          lightboxModal.classList.add("open");
+        });
 
         const sheet = document.createElement("div");
         sheet.className = "tile-sheet";
@@ -982,7 +945,7 @@
         tile.appendChild(sheet);
         container.appendChild(tile);
 
-        if (img.complete && img.naturalWidth > 0) tile.classList.add("has-img");
+        if (img.complete && img.naturalWidth > 0) fitTileToImage(tile, img);
       });
     }
 
@@ -1005,8 +968,6 @@
       document.querySelectorAll("#partPills .pill, #slide3PartTabs .pill").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.part === partKey);
       });
-
-      if (FEA_DATA[partKey]) renderFeaSlide(partKey, false);
 
       if (scrollToSlide) {
         document.getElementById("slide-3").scrollIntoView({ behavior: "smooth" });
@@ -1041,29 +1002,8 @@
       btn.addEventListener("click", () => renderMfgSlide(btn.dataset.mfg));
     });
 
-    function renderFeaSlide(feaKey) {
-      const item = FEA_DATA[feaKey];
-      if (!item) return;
-      document.getElementById("feaTitle").textContent = item.title;
-      document.getElementById("feaSummary").textContent = item.summary;
-      document.getElementById("feaSpecLoads").textContent = item.loads;
-      document.getElementById("feaSpecTools").textContent = item.tools;
-      document.getElementById("feaSpecCriteria").textContent = item.criteria;
-      document.getElementById("feaCount").textContent = `${item.images.length} Run${item.images.length === 1 ? "" : "s"}`;
-      buildGallery(document.getElementById("feaGallery"), item.images, item.title);
-
-      document.querySelectorAll("#feaPills .pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.fea === feaKey);
-      });
-    }
-
-    document.querySelectorAll("#feaPills .pill").forEach((btn) => {
-      btn.addEventListener("click", () => renderFeaSlide(btn.dataset.fea));
-    });
-
     renderPartSlide(currentPart, false);
     renderMfgSlide("jigs");
-    renderFeaSlide("chassis");
 
     // Interactive Three.js 3D Naked Sports EV Studio Scene
     (function initThreeBikeStudio() {
@@ -1106,7 +1046,6 @@
         });
       });
 
-      // Fallback 2D canvas if WebGL/Three.js is unavailable
       if (!window.THREE) {
         hudRenderer.textContent = "2D FALLBACK";
         const ctx = canvas.getContext("2d");
@@ -1159,7 +1098,6 @@
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
 
-      // Studio lighting rig
       scene.add(new THREE.HemisphereLight(0xffffff, 0x161616, 0.85));
       const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
       keyLight.position.set(4.5, 6.2, 5.0);
@@ -1182,7 +1120,6 @@
       underFill.position.set(0, 0.5, 2.2);
       scene.add(underFill);
 
-      // Studio floor & subtle contact grid
       const floorGeo = new THREE.PlaneGeometry(24, 24);
       const floorMat = new THREE.MeshStandardMaterial({ color: 0x080808, metalness: 0.45, roughness: 0.36 });
       const floor = new THREE.Mesh(floorGeo, floorMat);
@@ -1194,18 +1131,11 @@
       grid.position.y = 0.002;
       scene.add(grid);
 
-      // PBR monochrome materials
       const matTrellis = new THREE.MeshStandardMaterial({ color: 0xc9252d, metalness: 0.48, roughness: 0.34 });
       const matNode = new THREE.MeshStandardMaterial({ color: 0x24272a, metalness: 0.78, roughness: 0.3 });
       const matBattery = new THREE.MeshStandardMaterial({ color: 0x181818, metalness: 0.35, roughness: 0.62 });
-      const matTire = new THREE.MeshStandardMaterial({ color: 0x101010, metalness: 0.08, roughness: 0.86 });
-      const matRim = new THREE.MeshStandardMaterial({ color: 0xc8c8c8, metalness: 0.86, roughness: 0.22 });
-      const matRotor = new THREE.MeshStandardMaterial({ color: 0x9e9e9e, metalness: 0.92, roughness: 0.24 });
-      const matCaliper = new THREE.MeshStandardMaterial({ color: 0x2c2c2c, metalness: 0.75, roughness: 0.35 });
-      const matForkOuter = new THREE.MeshStandardMaterial({ color: 0x565656, metalness: 0.88, roughness: 0.2 });
       const matChrome = new THREE.MeshStandardMaterial({ color: 0xf0f0f0, metalness: 0.96, roughness: 0.08 });
       const matSpring = new THREE.MeshStandardMaterial({ color: 0xe6e6e6, metalness: 0.82, roughness: 0.22 });
-      const matPlastics = new THREE.MeshStandardMaterial({ color: 0x17191b, metalness: 0.22, roughness: 0.48 });
       const matSeat = new THREE.MeshStandardMaterial({ color: 0x161616, metalness: 0.05, roughness: 0.78 });
 
       const pickables = [];
@@ -1220,7 +1150,6 @@
         });
       }
 
-      // Helper to align a cylinder between two 3D points
       function createStrut(p1, p2, radius, mat, radialSegs = 16) {
         const v1 = new THREE.Vector3(...p1);
         const v2 = new THREE.Vector3(...p2);
@@ -1236,8 +1165,6 @@
       const bikeRoot = new THREE.Group();
       scene.add(bikeRoot);
 
-      // Precision wheel assemblies: rounded road tyres, cast multi-spoke rims,
-      // ventilated floating discs, hubs and detailed brake hardware.
       const matRubber = new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.92, metalness: 0.02 });
       const matSidewall = new THREE.MeshStandardMaterial({ color: 0x191a1c, roughness: 0.72, metalness: 0.04 });
       const matMachined = new THREE.MeshStandardMaterial({ color: 0xb9bec4, metalness: 0.94, roughness: 0.2 });
@@ -1267,7 +1194,6 @@
         const tire = new THREE.Mesh(new THREE.TorusGeometry(radius - tireTube * 0.52, tireTube, 28, 96), matRubber);
         tire.rotation.y = Math.PI / 2;
         group.add(tire);
-        // Fine transverse tread sipes across the tyre crown.
         for (let i = 0; i < 56; i++) {
           const a = (i / 56) * Math.PI * 2;
           const r = radius - tireTube * 0.52 + tireTube * 0.98;
@@ -1276,7 +1202,6 @@
           group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),matRubberGroove));
         }
 
-        // Sidewall bead and subtle shoulder bands.
         for (const x of [-1, 1]) {
           const bead = new THREE.Mesh(new THREE.TorusGeometry(rimRadius + 0.045, 0.012, 8, 72), matSidewall);
           bead.rotation.y = Math.PI / 2;
@@ -1288,7 +1213,6 @@
         rimBarrel.rotation.z = Math.PI / 2;
         group.add(rimBarrel);
 
-        // Ten sculpted paired spokes, swept between hub and rim.
         for (let i = 0; i < 10; i++) {
           const a = (i / 10) * Math.PI * 2;
           for (const side of [-1, 1]) {
@@ -1306,7 +1230,6 @@
         hubCap.rotation.z = Math.PI / 2;
         group.add(hubCap);
 
-        // Floating drilled brake rotors, carrier spiders and bobbin hardware.
         const rotorSides = isRear ? [1] : [-1, 1];
         for (const side of rotorSides) {
           const rotorX=side*(isRear?0.19:0.158), rotorRadius=isRear?0.292:0.405;
@@ -1324,7 +1247,6 @@
           }
         }
         if(isRear){
-          // Rear-drive sprocket, carrier and perimeter teeth.
           const sx=-0.225; group.add(makeDisc(0.225,0.022,matMachined,sx)); group.add(makeDisc(0.135,0.035,matDarkMetal,sx-0.018));
           for(let tooth=0;tooth<40;tooth++){
             const a=tooth*Math.PI*2/40, r=0.231;
@@ -1341,7 +1263,6 @@
         return group;
       }
 
-      // Ground contact constants (wheelbase ~ 2.77 units, radius 0.68 -> axle y = 0.68)
       const FRONT_AXLE_Z = 1.38;
       const REAR_AXLE_Z = -1.38;
       const AXLE_Y = 0.68;
@@ -1358,12 +1279,9 @@
       rearWheelPivot.add(rearWheelSpin);
       bikeRoot.add(rearWheelPivot);
 
-      // Sprung chassis group
       const chassisGroup = new THREE.Group();
       bikeRoot.add(chassisGroup);
 
-      // Smooth lofted surface generator. Each station is [z, halfWidth, centreY, halfHeight].
-      // Dense Catmull-Rom interpolation produces continuous, non-boxy Class-A-like surfaces.
       function makeLoft(stations, material, radialSegments = 32) {
         const path = new THREE.CatmullRomCurve3(stations.map(s => new THREE.Vector3(s[1], s[2], s[0])));
         const rings = Math.max(48, stations.length * 16);
@@ -1394,15 +1312,6 @@
         return new THREE.Mesh(geo, material);
       }
 
-      function addBolt(group, position, radius = 0.025) {
-        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.018, 12), matMachined);
-        bolt.rotation.z = Math.PI / 2;
-        bolt.position.set(...position);
-        group.add(bolt);
-      }
-
-      // 01 Reference-inspired exposed red trellis chassis.
-      // Coordinates follow the side-profile reference: front is +Z, rear is -Z.
       const trellisGroup = new THREE.Group();
       const N = {
         headTop: [0, 1.91, 0.84], headBot: [0, 1.56, 0.94],
@@ -1425,7 +1334,6 @@
       ];
       for (const side of [-0.235, 0.235]) {
         for (const [a,b,r] of framePairs) trellisGroup.add(createStrut([side,a[1],a[2]],[side,b[1],b[2]],r,matTrellis,18));
-        // Cross-bracing and compact forged junctions make the frame read as a real assembly.
         for (const pt of Object.values(N)) {
           const gusset = new THREE.Mesh(new THREE.SphereGeometry(0.038,16,12),matNode);
           gusset.position.set(side,pt[1],pt[2]); trellisGroup.add(gusset);
@@ -1434,10 +1342,8 @@
       for (const [y,z,r] of [[1.91,0.84,0.052],[0.84,-0.48,0.055],[1.13,-0.16,0.04],[1.78,-1.23,0.035]])
         trellisGroup.add(createStrut([-0.235,y,z],[0.235,y,z],r,matNode,18));
 
-      // Steering head aligned to the fork axis.
       trellisGroup.add(createStrut([0,1.57,0.91],[0,1.94,0.82],0.095,matNode,28));
 
-      // Large central battery pack, visually dominant below the open trellis.
       const battery = new THREE.Mesh(new THREE.BoxGeometry(0.58,0.78,0.92),matBattery);
       battery.position.set(0,1.13,0.02); trellisGroup.add(battery);
       const batteryFace = new THREE.Mesh(new THREE.BoxGeometry(0.025,0.67,0.78),matDarkMetal);
@@ -1450,7 +1356,6 @@
       }
       tagPart(trellisGroup,"chassis"); chassisGroup.add(trellisGroup);
 
-      // Compact electric motor and reduction housing below/rear of battery.
       const motorGroup = new THREE.Group();
       const motorBody = new THREE.Mesh(new THREE.CylinderGeometry(0.245,0.245,0.42,48),matDarkMetal);
       motorBody.rotation.z=Math.PI/2; motorBody.position.set(0,0.88,-0.48); motorGroup.add(motorBody);
@@ -1462,7 +1367,6 @@
       motorCap.rotation.z=Math.PI/2; motorCap.position.set(-0.23,0.88,-0.48); motorGroup.add(motorCap);
       tagPart(motorGroup,"drivetrain"); chassisGroup.add(motorGroup);
 
-      // Handlebar and compact cockpit mounted directly above the steering head.
       const clampGroup=new THREE.Group();
       const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.94,20),matDarkMetal);
       bar.rotation.z=Math.PI/2; bar.position.set(0,2.02,0.72); clampGroup.add(bar);
@@ -1475,17 +1379,16 @@
       pod.position.set(0,2.10,0.78); clampGroup.add(pod);
       tagPart(clampGroup,"triple-clamp"); chassisGroup.add(clampGroup);
 
-      // Front USD forks: both tubes share one steering axis and terminate at the front axle.
       const forkGroup=new THREE.Group();
+      const matForkOuter = new THREE.MeshStandardMaterial({ color: 0x565656, metalness: 0.88, roughness: 0.2 });
+      const matCaliper = new THREE.MeshStandardMaterial({ color: 0x2c2c2c, metalness: 0.75, roughness: 0.35 });
       for(const side of [-0.255,0.255]){
         forkGroup.add(createStrut([side,1.91,0.79],[side,0.78,1.34],0.078,matForkOuter,28));
         forkGroup.add(createStrut([side,1.34,1.07],[side,0.70,1.38],0.044,matChrome,24));
         const foot=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.095,0.20,24),matNode);
         foot.rotation.x=Math.PI/2-0.38; foot.position.set(side,0.72,1.35); forkGroup.add(foot);
       }
-      // Fork brace and front brake caliper mounts.
       forkGroup.add(createStrut([-0.255,0.91,1.22],[0.255,0.91,1.22],0.035,matNode,16));
-      // Detailed radial-mount front brake calipers with piston bosses and bleed fittings.
       for(const side of [-1,1]){
         const cx=side*0.255;
         const caliper=new THREE.Mesh(new THREE.BoxGeometry(0.105,0.235,0.19),matCaliper); caliper.position.set(cx,0.91,1.55); forkGroup.add(caliper);
@@ -1498,7 +1401,6 @@
       }
       tagPart(forkGroup,"suspension"); chassisGroup.add(forkGroup);
 
-      // Twin-plate swingarm runs from the chassis pivot to the rear axle.
       const swingGroup=new THREE.Group();
       swingGroup.position.set(0,0.84,-0.48);
       for(const side of [-0.245,0.245]){
@@ -1508,7 +1410,6 @@
         axleBlock.position.set(side,-0.12,-0.90); swingGroup.add(axleBlock);
       }
       swingGroup.add(createStrut([-0.245,0,0],[0.245,0,0],0.075,matNode,18));
-      // Rear brake caliper fixed to the swingarm so it follows rear axle movement.
       const rearCaliperGroup=new THREE.Group();
       const rearCaliper=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.20,0.17),matCaliper); rearCaliper.position.set(0.335,0.16,-0.88); rearCaliperGroup.add(rearCaliper);
       const rearBridge=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.045,0.18),matDarkMetal); rearBridge.position.set(0.335,0.16,-0.88); rearCaliperGroup.add(rearBridge);
@@ -1516,7 +1417,6 @@
       swingGroup.add(rearCaliperGroup);
       tagPart(swingGroup,"swingarm"); chassisGroup.add(swingGroup);
 
-      // Motor output sprocket and roller-chain runs on the left side.
       const chainGroup=new THREE.Group();
       const driveSprocket=new THREE.Mesh(new THREE.CylinderGeometry(0.145,0.145,0.035,40),matMachined);driveSprocket.rotation.z=Math.PI/2;driveSprocket.position.set(-0.305,0.88,-0.48);chainGroup.add(driveSprocket);
       for(let tooth=0;tooth<18;tooth++){const a=tooth*Math.PI*2/18,t=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.025,0.025),matMachined);t.position.set(-0.31,0.88+Math.cos(a)*0.15,-0.48+Math.sin(a)*0.15);t.rotation.x=-a;chainGroup.add(t);}
@@ -1525,7 +1425,6 @@
       for(const [a,b] of [[upA,upB],[loA,loB]])for(let i=0;i<=28;i++){const pos=a.clone().lerp(b,i/28),roller=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.035,10),matChainDark);roller.rotation.z=Math.PI/2;roller.position.copy(pos);chainGroup.add(roller);}
       tagPart(chainGroup,"drivetrain");chassisGroup.add(chainGroup);
 
-      // Rear monoshock: dynamic spring/damper assembly whose lower eye follows the swingarm.
       const shockGroup=new THREE.Group();
       const shockTopLocal=new THREE.Vector3(0.12,1.70,-0.56);
       const shockBottomSwingLocal=new THREE.Vector3(0.12,0.15,-0.43);
@@ -1543,16 +1442,12 @@
         mesh.scale.set(radiusScale,len,radiusScale);
       }
 
-      // Finished bodywork package: seat/tail, tank-side shrouds, battery side covers, belly pan and front mask.
-      // Panels are grouped so the existing plastics toggle reveals the complete underlying EV architecture.
       const plasticsGroup=new THREE.Group();
       const matFairing=new THREE.MeshStandardMaterial({color:0x202428,metalness:0.38,roughness:0.32});
       const matFairingAccent=new THREE.MeshStandardMaterial({color:0xc9252d,metalness:0.52,roughness:0.28});
       const matHeadlamp=new THREE.MeshStandardMaterial({color:0xeaf5ff,emissive:0xb9dfff,emissiveIntensity:1.35,metalness:0.18,roughness:0.16});
       const seat=makeLoft([[-0.62,0.19,1.98,0.045],[-0.82,0.22,2.00,0.065],[-1.12,0.21,1.98,0.06],[-1.34,0.16,1.91,0.045],[-1.48,0.08,1.88,0.025]],matSeat,36); plasticsGroup.add(seat);
       const tailCowl=makeLoft([[-1.03,0.18,2.03,0.065],[-1.25,0.19,2.02,0.08],[-1.48,0.13,1.96,0.055],[-1.58,0.045,1.91,0.02]],matFairing,36); plasticsGroup.add(tailCowl);
-      // Sculpted faux-tank / upper centre cover: fuller crown, pinched waist and a
-      // tapered rear transition, giving the EV a recognisable motorcycle tank silhouette.
       const tankShell = makeLoft([
         [1.12,0.15,1.79,0.075], [0.91,0.235,1.83,0.145],
         [0.66,0.285,1.84,0.19], [0.38,0.265,1.80,0.175],
@@ -1560,7 +1455,6 @@
         [-0.43,0.12,1.84,0.045]
       ],matFairing,48);
       plasticsGroup.add(tankShell);
-      // Raised top crown panel and a subtle filler-cap detail make the tank volume read clearly.
       const tankCrown = makeLoft([
         [0.88,0.105,1.955,0.035], [0.65,0.17,2.005,0.045],
         [0.38,0.155,1.985,0.04], [0.12,0.105,1.905,0.025]
@@ -1570,8 +1464,6 @@
       fillerRing.position.set(0,2.035,0.55); plasticsGroup.add(fillerRing);
       const fillerInset = new THREE.Mesh(new THREE.CylinderGeometry(0.052,0.052,0.016,40),matPanelEdge);
       fillerInset.position.set(0,2.044,0.55); plasticsGroup.add(fillerInset);
-      // Layered knee-grip shrouds on both sides, flowing from the steering head
-      // around the upper battery and leaving portions of the trellis visible below.
       for(const side of [-1,1]){
         const kneeShroud=makeLoft([
           [0.91,0.095,1.72,0.105], [0.67,0.145,1.67,0.135],
@@ -1590,19 +1482,16 @@
         ],matFairingAccent,16);
         tankAccent.position.x=side*0.315; plasticsGroup.add(tankAccent);
       }
-      // Battery side covers sit just outboard of the pack, leaving the lower red frame rails visible.
       for(const side of [-1,1]){
         const cover=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.58,0.73),matFairing); cover.position.set(side*0.315,1.13,-0.02); plasticsGroup.add(cover);
         const accent=makeLoft([[0.42,0.025,1.62,0.018],[0.12,0.025,1.62,0.018],[-0.22,0.025,1.58,0.014]],matFairingAccent,12); accent.position.x=side*0.35; plasticsGroup.add(accent);
         const rearSide=makeLoft([[-0.72,0.13,1.77,0.10],[-1.02,0.17,1.76,0.12],[-1.28,0.14,1.73,0.085]],matFairing,28); rearSide.position.x=side*0.19; plasticsGroup.add(rearSide);
       }
       const belly=makeLoft([[-0.48,0.27,0.80,0.10],[-0.18,0.31,0.79,0.13],[0.12,0.29,0.82,0.12],[0.34,0.22,0.91,0.08]],matFairing,36); plasticsGroup.add(belly);
-      // Front number-plate cowl with a shaped LED headlamp and small side cheeks.
       const frontMask=makeLoft([[0.90,0.18,1.82,0.10],[1.10,0.24,1.78,0.12],[1.25,0.20,1.64,0.10],[1.31,0.12,1.56,0.06]],matFairing,32); plasticsGroup.add(frontMask);
       const lampHousing=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.19,0.075),matPanelEdge); lampHousing.position.set(0,1.72,1.285); plasticsGroup.add(lampHousing);
       const headlight=new THREE.Mesh(new THREE.BoxGeometry(0.29,0.105,0.025),matHeadlamp); headlight.position.set(0,1.73,1.33); plasticsGroup.add(headlight);
       const lampBar=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.012,0.012),matChrome); lampBar.position.set(0,1.73,1.348); plasticsGroup.add(lampBar);
-      // Layered front cheeks, vent inserts, panel fasteners and protective guards.
       for(const side of [-1,1]){
         const cheek=makeLoft([[1.24,0.055,1.62,0.065],[1.02,0.095,1.52,0.085],[0.82,0.075,1.43,0.055]],matFairing,24);cheek.position.x=side*0.20;plasticsGroup.add(cheek);
         const vent=makeLoft([[0.57,0.018,1.43,0.022],[0.32,0.018,1.38,0.018],[0.10,0.012,1.40,0.012]],matPanelEdge,16);vent.position.x=side*0.39;plasticsGroup.add(vent);
@@ -1613,7 +1502,6 @@
       const rearHugger=makeLoft([[-1.02,0.12,1.13,0.035],[-1.36,0.12,1.19,0.04],[-1.62,0.09,1.11,0.025]],matPanelEdge,20);plasticsGroup.add(rearHugger);
       tagPart(plasticsGroup,"plastics"); chassisGroup.add(plasticsGroup);
 
-      // Orbit drag & zoom controls
       let dragging = false;
       let prevX = 0;
       let prevY = 0;
@@ -1684,8 +1572,6 @@
         requestAnimationFrame(animate);
         if (!paused) phase = (phase + 0.025) % (Math.PI * 2);
 
-        // Travel values are intentionally small and linked to the actual chassis, fork and swingarm.
-        // Positive front value = fork compression; positive rear value = shock compression.
         let targetFront=0, targetRear=0;
         if(mode === "dive"){ targetFront=0.050; targetRear=-0.014; }
         else if(mode === "squat"){ targetFront=-0.012; targetRear=0.043; }
@@ -1695,31 +1581,25 @@
           targetFront=0.020*Math.max(0,wave)-0.008*Math.max(0,-wave);
           targetRear=0.018*Math.max(0,-wave)-0.006*Math.max(0,wave);
         }
-        // Damped response avoids instantaneous jumps when switching brake/drive modes.
         suspensionState.front += (targetFront-suspensionState.front)*0.11;
         suspensionState.rear += (targetRear-suspensionState.rear)*0.09;
         const frontTravel=suspensionState.front;
         const rearTravel=suspensionState.rear;
 
-        // Chassis pitch couples load transfer to both suspension ends.
         chassisGroup.rotation.x = frontTravel*0.17 - rearTravel*0.12;
         chassisGroup.updateMatrixWorld(true);
 
-        // Front axle follows the fork axis (rake direction) relative to the sprung chassis.
         const frontBase=chassisGroup.localToWorld(new THREE.Vector3(0,AXLE_Y,FRONT_AXLE_Z));
         const forkAxis=new THREE.Vector3(0,-0.44,0.898).normalize();
         frontWheelPivot.position.copy(frontBase).addScaledVector(forkAxis,frontTravel);
 
-        // Rear axle is solved from the swingarm's actual pivot-to-axle geometry.
         swingGroup.rotation.x = rearTravel*0.42;
         chassisGroup.updateMatrixWorld(true);
         const rearAxleWorld=swingGroup.localToWorld(new THREE.Vector3(0,-0.12,-0.90));
         rearWheelPivot.position.copy(rearAxleWorld);
 
-        // Shock upper eye is chassis-mounted; lower eye follows the rotating swingarm.
         const shockTop=chassisGroup.localToWorld(shockTopLocal.clone());
         const shockBottom=swingGroup.localToWorld(shockBottomSwingLocal.clone());
-        // Convert the solved world-space eye positions back into the chassis group's local frame.
         const shockTopLocalNow=chassisGroup.worldToLocal(shockTop.clone());
         const shockBottomLocalNow=chassisGroup.worldToLocal(shockBottom.clone());
         placeBetweenY(shockBody,shockTopLocalNow,shockBottomLocalNow,1);
