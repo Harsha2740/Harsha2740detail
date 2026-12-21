@@ -761,7 +761,7 @@
     lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeLightbox(); });
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-    // Portfolio data (chassis and bom kept untouched; Slide 4 trimmed to 1 jig, 1 fixture, 1 report)
+    // Portfolio data (chassis and bom kept untouched; jig-2.jpg and fixture-2.jpg added)
     const SUBSYSTEMS = {
       chassis: {
         title: "Chassis & EV Structural Frame",
@@ -843,7 +843,8 @@
         std: "3-2-1 datum locating scheme, thermal distortion control, and ISO/ASME Y14.5 inspection.",
         out: "Accurate, repeatable sub-assemblies with faster cycle times and fewer rework loops.",
         images: [
-          { src: "./images/jig-1.jpg", label: "Jig Sheet 01", tag: "3-2-1" }
+          { src: "./images/jig-1.jpg", label: "Jig Sheet 01", tag: "3-2-1" },
+          { src: "./images/jig-2.jpg", label: "Jig Sheet 02", tag: "LRA" }
         ]
       },
       fixtures: {
@@ -853,7 +854,8 @@
         std: "ASME Y14.5 datum alignment, tolerance stack-up verification, and repeatable inspection.",
         out: "Fast go/no-go and datum checks between prototype builds and supplier deliveries.",
         images: [
-          { src: "./images/fixture-1.jpg", label: "Fixture 01", tag: "GAUGE" }
+          { src: "./images/fixture-1.jpg", label: "Fixture 01", tag: "GAUGE" },
+          { src: "./images/fixture-2.jpg", label: "Fixture 02", tag: "PIN" }
         ]
       },
       bom: {
