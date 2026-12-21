@@ -157,7 +157,7 @@
     .hero-sub { color: #d4d4d4; font-size: 1rem; max-width: 62ch; }
     .hero-metrics {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 22px;
     }
@@ -491,7 +491,7 @@
             <div class="eyebrow">Slide 01 · Automotive Product Development · Bengaluru</div>
             <h1>Harsha K V</h1>
             <p class="hero-sub">
-              End-to-end Automotive Product Development Engineer specializing in electric two-wheeler vehicle architecture, structural frames, suspension and drivetrain integration, welding/tube-bending tooling, ECN/ECR change control, DFMA/DFE, and virtual FEA validation from concept through SOP.
+              End-to-end Automotive Product Development Engineer specializing in electric two-wheeler vehicle architecture, structural frames, suspension and drivetrain integration, welding/tube-bending tooling, ECN/ECR change control, DFMA/DFE, and virtual FEA validation from concept through prototype and validation.
             </p>
             <div class="pills">
               <span class="pill">Automotive Design</span>
@@ -514,16 +514,12 @@
             </div>
             <div class="hero-metrics">
               <div class="metric-box">
-                <div class="metric-val">Concept → SOP</div>
-                <div class="metric-lbl">End-to-End Automotive NPD</div>
+                <div class="metric-val">Concept → Prototype &amp; Validation</div>
+                <div class="metric-lbl">R&amp;D Vehicle &amp; Hardware Development</div>
               </div>
               <div class="metric-box">
                 <div class="metric-val">DFMA · ECN / ECR</div>
                 <div class="metric-lbl">Tooling, Jigs &amp; BOM Control</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-val">FEA Sign-Off</div>
-                <div class="metric-lbl">Structural &amp; Modal Validation</div>
               </div>
             </div>
           </div>
@@ -761,7 +757,7 @@
     lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeLightbox(); });
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-    // Portfolio data (chassis and bom kept untouched; jig-2.jpg and fixture-2.jpg added)
+    // Portfolio data (chassis and bom kept untouched; jig-2.jpg, fixture-2.jpg, report-2.jpg, report-3.jpg included)
     const SUBSYSTEMS = {
       chassis: {
         title: "Chassis & EV Structural Frame",
@@ -874,9 +870,11 @@
         summary: "Structured design review reports, DFMA & DFE evaluations, DFMEA risk tables, and FDM prototype summaries.",
         scope: "Design reviews, DFMA/DFE/DFMEA documentation, tolerance stack-ups, and PLA/ABS/PETG/TPU prints.",
         std: "Risk severity/occurrence/detection tracking and manufacturability trade-off records.",
-        out: "Clear technical sign-off packages for design freeze and production readiness.",
+        out: "Clear technical sign-off packages for design freeze and prototype readiness.",
         images: [
-          { src: "./images/report-1.jpg", label: "Report 01", tag: "DFMA" }
+          { src: "./images/report-1.jpg", label: "Report 01", tag: "DFMA" },
+          { src: "./images/report-2.jpg", label: "Report 02", tag: "DFE" },
+          { src: "./images/report-3.jpg", label: "Report 03", tag: "DFMEA" }
         ]
       }
     };
